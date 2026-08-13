@@ -35,10 +35,10 @@ export function header(rootPrefix, current = "") {
     <a class="brand brand-logo" href="${rootPrefix}" aria-label="Apex Hardware"><img class="brand-logo-image" src="${rootPrefix}assets/apex-hardware-logo.png" width="560" height="430" alt="Apex Hardware"></a>
     <div class="desktop-nav">
       <a href="${rootPrefix}products/"${productsCurrent} data-t="navProducts">Products</a>
-      <a href="${rootPrefix}products/featured/">Featured 40</a>
+      <a href="${rootPrefix}products/featured/">40 Recommended Models</a>
       <a href="${rootPrefix}products/floor-springs/"${floorCurrent} data-t="navFloorSprings">Floor Springs</a>
-      <a href="${rootPrefix}#engineering" data-t="engineering">Engineering</a>
-      <a href="${rootPrefix}#quality" data-t="quality">Quality</a>
+      <a href="${rootPrefix}engineering/" data-t="engineering">Engineering</a>
+      <a href="${rootPrefix}quality/" data-t="quality">Quality</a>
       <a href="${rootPrefix}#location" data-t="location">Location</a>
     </div>
     <div class="nav-actions">
@@ -52,10 +52,10 @@ export function header(rootPrefix, current = "") {
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="${rootPrefix}products/" data-t="navProducts">Products</a>
-      <a href="${rootPrefix}products/featured/">Featured 40</a>
+      <a href="${rootPrefix}products/featured/">40 Recommended Models</a>
       <a href="${rootPrefix}products/floor-springs/" data-t="navFloorSprings">Floor Springs</a>
-      <a href="${rootPrefix}#engineering" data-t="engineering">Engineering</a>
-      <a href="${rootPrefix}#quality" data-t="quality">Quality</a>
+      <a href="${rootPrefix}engineering/" data-t="engineering">Engineering</a>
+      <a href="${rootPrefix}quality/" data-t="quality">Quality</a>
       <a href="${rootPrefix}#location" data-t="location">Location</a>
       <a class="button" href="${rootPrefix}#contact"><span data-t="quote">Get a quote</span></a>
     </div>
@@ -73,16 +73,19 @@ export function footer(rootPrefix) {
 </footer>`;
 }
 
-export function inquiry(rootPrefix, subject = "Product inquiry") {
+export function inquiry(rootPrefix, subject = "Product inquiry", { compact = false } = {}) {
   const encodedSubject = encodeURIComponent(subject);
   const whatsappText = encodeURIComponent(`Hello Apex Hardware, I am interested in ${subject}.`);
+  const inquiryText = compact
+    ? "Share the country, quantity and application. We will help confirm this model for your project."
+    : "Share the application, dimensions and project requirements. We will help confirm the right product.";
   return `<section class="section contact-section catalog-contact" id="contact" aria-labelledby="catalog-contact-title">
   <div class="container">
     <div class="contact-card contact-card-form reveal">
       <div class="contact-copy">
         <p class="eyebrow" data-catalog-text="inquiryEyebrow">PROJECT INQUIRIES</p>
         <h2 id="catalog-contact-title" data-catalog-text="inquiryTitle">Build the right specification.</h2>
-        <p data-catalog-text="inquiryText">Share the application, dimensions and project requirements. We will help confirm the right product.</p>
+        <p${compact ? "" : ' data-catalog-text="inquiryText"'}>${inquiryText}</p>
         <div class="button-row">
           <a class="button button-secondary" href="mailto:985064609l@gmail.com?subject=${encodedSubject}"><span data-catalog-text="email">Email us</span><span aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://wa.me/8618027164672?text=${whatsappText}" target="_blank" rel="noopener noreferrer"><span>Open WhatsApp directly</span><span aria-hidden="true">↗</span></a>
@@ -90,14 +93,18 @@ export function inquiry(rootPrefix, subject = "Product inquiry") {
       </div>
       <form class="inquiry-form" data-subject="${escapeHtml(subject)}">
         <input type="hidden" name="product" value="${escapeHtml(subject)}">
-        <div class="form-grid">
+        ${compact ? `<div class="form-grid">
+          <label><span>Country / region *</span><input name="country" autocomplete="country-name" required></label>
+          <label><span>Estimated quantity</span><input name="quantity" inputmode="numeric" placeholder="e.g. 100 sets"></label>
+        </div>
+        <label><span>Application *</span><textarea name="application" rows="4" required placeholder="Door type, project use, delivery destination and any specifications to confirm"></textarea></label>` : `<div class="form-grid">
           <label><span>Name *</span><input name="name" autocomplete="name" required></label>
           <label><span>Company</span><input name="company" autocomplete="organization"></label>
           <label><span>Country / region *</span><input name="country" autocomplete="country-name" required></label>
           <label><span>Estimated quantity</span><input name="quantity" inputmode="numeric" placeholder="e.g. 100 sets"></label>
         </div>
         <label><span>Door weight / width</span><input name="door" placeholder="e.g. 120 kg / 1100 mm"></label>
-        <label><span>Project requirements *</span><textarea name="requirements" rows="4" required placeholder="Application, finish, delivery destination and any standards to confirm"></textarea></label>
+        <label><span>Project requirements *</span><textarea name="requirements" rows="4" required placeholder="Application, finish, delivery destination and any standards to confirm"></textarea></label>`}
         <button class="button" type="submit">Send inquiry via WhatsApp <span aria-hidden="true">→</span></button>
         <p class="form-note">Your details are only transferred when WhatsApp opens.</p>
         <p class="form-status" aria-live="polite"></p>

@@ -1,37 +1,19 @@
 (() => {
   "use strict";
 
-  const baseProducts = Array.isArray(window.APEX_PRODUCTS)
-    ? [...window.APEX_PRODUCTS].sort((a, b) => a.capacity - b.capacity)
-    : [];
   const catalogModels = Array.isArray(window.APEX_FLOOR_SPRING_MODELS)
     ? window.APEX_FLOOR_SPRING_MODELS
     : [];
-  const products = baseProducts.map((product) => {
-    const baseVariant = {
-      ...product,
-      key: `apex-${product.slug}`,
-      image: `../../assets/images/${product.listImage}`,
-      href: `../${product.slug}.html`,
-    };
-    const variants = [
-      baseVariant,
-      ...catalogModels.filter(
-        (variant) =>
-          variant.capacity === product.capacity &&
-          variant.model.toUpperCase() !== product.model.toUpperCase(),
-      ),
-    ];
-    return { ...product, variants };
-  });
+  const products = catalogModels.map((variant) => ({
+    ...variant,
+    weightLabel: `Up to ${variant.capacity} kg`,
+    variants: [variant],
+  }));
   const allVariants = products.flatMap((product) => product.variants);
   const grid = document.getElementById("series-grid");
   const filterContainer = document.querySelector(".capacity-filters");
   const comparisonWrap = document.getElementById("comparison-wrap");
   const comparisonEmpty = document.getElementById("comparison-empty");
-  const activeModelByCapacity = new Map(
-    products.map((product) => [String(product.capacity), product.variants[0].key]),
-  );
   const selected = new Set();
   const validCapacities = new Set(products.map((product) => String(product.capacity)));
   const queryCapacity = new URLSearchParams(window.location.search).get("capacity");
@@ -58,11 +40,10 @@
   }
 
   function currentVariant(product) {
-    const activeKey = activeModelByCapacity.get(String(product.capacity));
-    return product.variants.find((variant) => variant.key === activeKey) || product.variants[0];
+    return product.variants[0];
   }
 
-  function createModelSwitcher(product, activeVariant, text) {
+  function createModelSwitcher(activeVariant, text) {
     const switcher = document.createElement("div");
     switcher.className = "model-switcher";
 
@@ -75,20 +56,11 @@
     options.setAttribute("role", "group");
     options.setAttribute("aria-label", text.model || "Model");
 
-    product.variants.forEach((variant) => {
-      const button = document.createElement("button");
-      button.className = "model-switch-button";
-      button.type = "button";
-      button.textContent = variant.model;
-      button.dataset.modelKey = variant.key;
-      button.setAttribute("aria-pressed", String(variant.key === activeVariant.key));
-      button.addEventListener("click", () => {
-        activeModelByCapacity.set(String(product.capacity), variant.key);
-        renderCards();
-        renderComparison();
-      });
-      options.append(button);
-    });
+    const model = document.createElement("span");
+    model.className = "model-switch-button";
+    model.textContent = activeVariant.model;
+    model.setAttribute("aria-current", "true");
+    options.append(model);
 
     switcher.append(label, options);
     return switcher;
@@ -123,7 +95,7 @@
       const description = document.createElement("p");
       description.textContent = variant.position || product.position;
 
-      const modelSwitcher = createModelSwitcher(product, variant, text);
+      const modelSwitcher = createModelSwitcher(variant, text);
 
       const specs = document.createElement("dl");
       specs.className = "card-specs";
