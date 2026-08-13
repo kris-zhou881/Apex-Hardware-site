@@ -94,10 +94,10 @@ for (const product of products) {
         <div class="detail-hero-grid">
           <div class="detail-copy reveal visible">
             <p class="eyebrow">${escapeHtml(category.en.toUpperCase())}</p>
-            ${isFeatured ? '<p class="featured-badge">APEX FEATURED 40</p>' : ""}
+            ${isFeatured ? '<p class="featured-badge">40 RECOMMENDED MODELS</p>' : ""}
             <h1 ${localizedTitleAttributes}>${escapeHtml(product.title.en)}</h1>
             <p class="detail-position">${escapeHtml(category.description)}</p>
-            ${modelLine}
+            <div class="button-row">${modelLine}<a class="button" href="#contact">Request this model <span aria-hidden="true">→</span></a></div>
           </div>
           <figure class="detail-media reveal"><img src="../../${product.media.main}" width="900" height="900" alt="${escapeHtml(product.title.en)}" fetchpriority="high" decoding="async"></figure>
         </div>
@@ -128,9 +128,9 @@ for (const product of products) {
         <p class="data-confidence-note" data-catalog-text="dataNote">Only explicitly confirmed listing data is shown. Contact us to verify missing fields before specification.</p>
       </div>
     </section>
-    ${isFeatured ? `<section class="detail-section shortlist-section" aria-labelledby="shortlist-title"><div class="container"><p class="eyebrow">SHORTLISTED MODEL</p><h2 id="shortlist-title">Why this model made the Featured 40</h2><div class="shortlist-grid">${featureBits.map((feature) => `<article><span>${escapeHtml(feature.label)}</span><strong dir="ltr">${escapeHtml(feature.value)}</strong></article>`).join("")}<article><span>Selection basis</span><strong>Clear model identity and stronger verified listing detail</strong></article></div><p class="data-confidence-note">Selection is based only on information already present in the reviewed catalog. Final project suitability must be confirmed before ordering.</p></div></section>` : ""}
+    ${isFeatured ? `<section class="detail-section shortlist-section" aria-labelledby="shortlist-title"><div class="container"><p class="eyebrow">RECOMMENDED MODEL</p><h2 id="shortlist-title">Why this model is recommended</h2><div class="shortlist-grid">${featureBits.map((feature) => `<article><span>${escapeHtml(feature.label)}</span><strong dir="ltr">${escapeHtml(feature.value)}</strong></article>`).join("")}<article><span>Selection basis</span><strong>Clear model identity and stronger verified listing detail</strong></article></div><p class="data-confidence-note">Selection is based only on information already present in the reviewed catalog. Final project suitability must be confirmed before ordering.</p></div></section>` : ""}
     ${related.length ? `<section class="detail-section related-section" aria-labelledby="related-title"><div class="container"><h2 id="related-title" data-catalog-text="related">Related products</h2><div class="related-grid">${relatedCards}</div></div></section>` : ""}
-    ${inquiry("../../", `${product.title.en}${product.model ? ` — ${product.model}` : ""}`)}
+    ${inquiry("../../", `${product.title.en}${product.model ? ` — ${product.model}` : ""}`, { compact: true })}
   </main>
   ${footer("../../")}
 </body>

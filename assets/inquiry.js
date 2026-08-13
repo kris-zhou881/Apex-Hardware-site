@@ -11,10 +11,10 @@
   const rtlLanguages = new Set(["ar", "fa", "he", "ur"]);
 
   const COPY = {
-    en: { milestoneEyebrow: "APEX HARDWARE · GLOBAL REACH", milestoneLabel: "suppliers served", name: "Name", company: "Company", country: "Country / region", quantity: "Estimated quantity", product: "Product / model", door: "Door weight / width", requirements: "Project requirements", submit: "Send inquiry via WhatsApp", note: "Your details are only transferred when WhatsApp opens.", status: "Your inquiry is ready in WhatsApp. Please press Send to complete it.", hello: "Hello Apex Hardware, I would like a quotation.", socialAria: "Apex Hardware social media", socialOpen: "Open Apex Hardware on", whatsappAria: "Contact Apex Hardware on WhatsApp" },
+    en: { milestoneEyebrow: "APEX HARDWARE · GLOBAL REACH", milestoneLabel: "suppliers served", name: "Name", company: "Company", country: "Country / region", quantity: "Estimated quantity", product: "Product / model", door: "Door weight / width", application: "Application", requirements: "Project requirements", submit: "Send inquiry via WhatsApp", note: "Your details are only transferred when WhatsApp opens.", status: "Your inquiry is ready in WhatsApp. Please press Send to complete it.", hello: "Hello Apex Hardware, I would like a quotation.", socialAria: "Apex Hardware social media", socialOpen: "Open Apex Hardware on", whatsappAria: "Contact Apex Hardware on WhatsApp" },
     zh: { milestoneEyebrow: "APEX HARDWARE · 全球合作", milestoneLabel: "家供应商已获得服务", name: "姓名", company: "公司", country: "国家 / 地区", quantity: "预计数量", product: "产品 / 型号", door: "门重 / 门宽", requirements: "项目要求", submit: "通过 WhatsApp 发送询价", note: "仅在 WhatsApp 打开后才会传输您的信息。", status: "询价内容已在 WhatsApp 中准备好，请点击发送完成询价。", hello: "您好 Apex Hardware，我想获取报价。", socialAria: "Apex Hardware 社交媒体", socialOpen: "在以下平台打开 Apex Hardware：", whatsappAria: "通过 WhatsApp 联系 Apex Hardware" },
     es: { milestoneEyebrow: "APEX HARDWARE · ALCANCE GLOBAL", milestoneLabel: "proveedores atendidos", name: "Nombre", company: "Empresa", country: "País / región", quantity: "Cantidad estimada", product: "Producto / modelo", door: "Peso / ancho de puerta", requirements: "Requisitos del proyecto", submit: "Enviar consulta por WhatsApp", note: "Sus datos solo se transfieren cuando se abre WhatsApp.", status: "La consulta está lista en WhatsApp. Pulse Enviar para completarla.", hello: "Hola Apex Hardware, quisiera solicitar un presupuesto.", socialAria: "Redes sociales de Apex Hardware", socialOpen: "Abrir Apex Hardware en", whatsappAria: "Contactar con Apex Hardware por WhatsApp" },
-    ar: { milestoneEyebrow: "APEX HARDWARE · حضور عالمي", milestoneLabel: "مورّدًا تمّت خدمتهم", name: "الاسم", company: "الشركة", country: "الدولة / المنطقة", quantity: "الكمية المتوقعة", product: "المنتج / الموديل", door: "وزن الباب / عرضه", requirements: "متطلبات المشروع", submit: "إرسال الاستفسار عبر WhatsApp", note: "لا تُنقل بياناتك إلا عند فتح WhatsApp.", status: "استفسارك جاهز في WhatsApp. اضغط إرسال لإكماله.", hello: "مرحبًا Apex Hardware، أود الحصول على عرض سعر.", socialAria: "وسائل التواصل الاجتماعي لـ Apex Hardware", socialOpen: "افتح Apex Hardware على", whatsappAria: "تواصل مع Apex Hardware عبر WhatsApp" },
+    ar: { milestoneEyebrow: "APEX HARDWARE · حضور عالمي", milestoneLabel: "مورّدًا تمّت خدمتهم", name: "الاسم", company: "الشركة", country: "الدولة / المنطقة", quantity: "الكمية المتوقعة", product: "المنتج / الموديل", door: "وزن الباب / عرضه", application: "التطبيق", requirements: "متطلبات المشروع", submit: "إرسال الاستفسار عبر WhatsApp", note: "لا تُنقل بياناتك إلا عند فتح WhatsApp.", status: "استفسارك جاهز في WhatsApp. اضغط إرسال لإكماله.", hello: "مرحبًا Apex Hardware، أود الحصول على عرض سعر.", socialAria: "وسائل التواصل الاجتماعي لـ Apex Hardware", socialOpen: "افتح Apex Hardware على", whatsappAria: "تواصل مع Apex Hardware عبر WhatsApp" },
     fr: { milestoneEyebrow: "APEX HARDWARE · PRÉSENCE MONDIALE", milestoneLabel: "fournisseurs accompagnés", name: "Nom", company: "Société", country: "Pays / région", quantity: "Quantité estimée", product: "Produit / modèle", door: "Poids / largeur de porte", requirements: "Exigences du projet", submit: "Envoyer la demande via WhatsApp", note: "Vos informations ne sont transférées qu’à l’ouverture de WhatsApp.", status: "Votre demande est prête dans WhatsApp. Appuyez sur Envoyer pour terminer.", hello: "Bonjour Apex Hardware, je souhaite recevoir un devis.", socialAria: "Réseaux sociaux Apex Hardware", socialOpen: "Ouvrir Apex Hardware sur", whatsappAria: "Contacter Apex Hardware sur WhatsApp" },
     de: { milestoneEyebrow: "APEX HARDWARE · GLOBALE REICHWEITE", milestoneLabel: "betreute Lieferanten", name: "Name", company: "Unternehmen", country: "Land / Region", quantity: "Geschätzte Menge", product: "Produkt / Modell", door: "Türgewicht / -breite", requirements: "Projektanforderungen", submit: "Anfrage per WhatsApp senden", note: "Ihre Angaben werden erst beim Öffnen von WhatsApp übertragen.", status: "Ihre Anfrage ist in WhatsApp vorbereitet. Bitte drücken Sie zum Abschluss auf Senden.", hello: "Hallo Apex Hardware, ich möchte ein Angebot anfordern.", socialAria: "Soziale Medien von Apex Hardware", socialOpen: "Apex Hardware öffnen auf", whatsappAria: "Apex Hardware über WhatsApp kontaktieren" },
     pt: { milestoneEyebrow: "APEX HARDWARE · ALCANCE GLOBAL", milestoneLabel: "fornecedores atendidos", name: "Nome", company: "Empresa", country: "País / região", quantity: "Quantidade estimada", product: "Produto / modelo", door: "Peso / largura da porta", requirements: "Requisitos do projeto", submit: "Enviar consulta pelo WhatsApp", note: "Os seus dados só são transferidos quando o WhatsApp é aberto.", status: "A sua consulta está pronta no WhatsApp. Prima Enviar para concluir.", hello: "Olá Apex Hardware, gostaria de solicitar um orçamento.", socialAria: "Redes sociais da Apex Hardware", socialOpen: "Abrir Apex Hardware no", whatsappAria: "Contactar a Apex Hardware pelo WhatsApp" },
@@ -57,11 +57,14 @@
   function localizeForms() {
     const text = copy();
     document.querySelectorAll(".inquiry-form").forEach((form) => {
-      ["name", "company", "country", "quantity", "product", "door", "requirements"].forEach((field) => {
+      ["name", "company", "country", "quantity", "product", "door", "application", "requirements"].forEach((field) => {
         const input = form.elements.namedItem(field);
         const label = input?.closest("label")?.querySelector(":scope > span");
-        if (input && label) addRequiredMarker(label, input, text[field]);
-        if (input && input.type !== "hidden") input.setAttribute("placeholder", text[field]);
+        const fieldText = field === "application"
+          ? COPY[currentLanguage]?.application || text.requirements
+          : text[field];
+        if (input && label) addRequiredMarker(label, input, fieldText);
+        if (input && input.type !== "hidden") input.setAttribute("placeholder", fieldText);
       });
 
       const button = form.querySelector('button[type="submit"]');
@@ -115,6 +118,22 @@
     floatingSocial.querySelectorAll("[data-social-label]").forEach((link) => {
       link.setAttribute("aria-label", `${text.socialOpen} ${link.dataset.socialLabel}`);
     });
+  }
+
+  function avoidFloatingControlsOverForms() {
+    const forms = [...document.querySelectorAll(".inquiry-form")];
+    if (!forms.length || !("IntersectionObserver" in window)) return;
+
+    const visibleForms = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleForms.add(entry.target);
+        else visibleForms.delete(entry.target);
+      });
+      document.body.classList.toggle("inquiry-form-in-view", visibleForms.size > 0);
+    }, { threshold: 0.05 });
+
+    forms.forEach((form) => observer.observe(form));
   }
 
   function formattedCount(value, plus = false) {
@@ -213,6 +232,7 @@
   ensureFloatingSocial();
   ensureMilestone();
   localizeForms();
+  avoidFloatingControlsOverForms();
 
   window.addEventListener("apex:languagechange", (event) => {
     currentLanguage = languageCode(event.detail?.language);
@@ -235,6 +255,7 @@
         ["country", text.country],
         ["quantity", text.quantity],
         ["door", text.door],
+        ["application", COPY[currentLanguage]?.application || text.requirements],
         ["requirements", text.requirements],
       ];
       const lines = [text.hello];

@@ -2945,6 +2945,11 @@ h3 {
 
 .floating-whatsapp:hover { background: #0f7444; }
 
+[dir="rtl"] .floating-whatsapp {
+  right: auto;
+  left: max(18px, env(safe-area-inset-left));
+}
+
 .floating-social {
   position: fixed;
   z-index: 30;
@@ -2953,6 +2958,19 @@ h3 {
   display: grid;
   gap: 8px;
   justify-items: end;
+}
+
+[dir="rtl"] .floating-social {
+  right: auto;
+  left: max(18px, env(safe-area-inset-left));
+  justify-items: start;
+}
+
+body.inquiry-form-in-view .floating-whatsapp,
+body.inquiry-form-in-view .floating-social {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .floating-social-link {
@@ -3057,6 +3075,7 @@ h3 {
   .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-card-form { grid-template-columns: 1fr; }
   .shortlist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .floating-social { display: none; }
 }
 
 @media (max-width: 640px) {

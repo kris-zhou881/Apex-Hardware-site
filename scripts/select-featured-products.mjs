@@ -50,7 +50,7 @@ if (selected.length !== 40) throw new Error(`Expected 40 featured products, foun
 
 const output = {
   generatedFrom: "data/products.json",
-  methodology: "One strongest listing per model across the full Featured 40, ranked by completeness of existing verified specification fields and local product imagery.",
+  methodology: "One strongest listing per model across the 40 recommended models, ranked by completeness of existing verified specification fields and local product imagery.",
   quotas: Object.fromEntries(quotas),
   products: selected,
 };

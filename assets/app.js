@@ -752,7 +752,7 @@
     en: {
       heroTitleOne: "Door hardware.", heroTitleTwo: "Specified for your project.",
       heroProjectSub: "Start with door weight, width and application. Review 40 distinct priority models, then send one clear project inquiry.",
-      heroFeaturedCta: "Explore Featured 40", heroInquiryCta: "Send project requirements",
+      heroFeaturedCta: "Explore 40 Recommended Models", heroInquiryCta: "Send project requirements",
       heroProofWeight: "Selection by door weight", heroProofSpecs: "Model-specific specifications", heroProofWhatsapp: "Direct WhatsApp quotation",
       trustEyebrow: "VERIFIABLE CATALOG & LOCAL SUPPORT", trustTitle: "Specification support from Zhaoqing, Guangdong.",
       trustSub: "We use the facts already documented in the reviewed catalog. No unverified certification, production-capacity or customer-logo claims.",
@@ -794,7 +794,7 @@
     ar: {
       heroTitleOne: "تجهيزات أبواب.", heroTitleTwo: "محددة لمشروعك.",
       heroProjectSub: "ابدأ بوزن الباب وعرضه ونوع التطبيق. راجع 40 موديلًا مميزًا وغير مكرر، ثم أرسل استفسار مشروع واضحًا.",
-      heroFeaturedCta: "استعرض أفضل 40 منتجاً", heroInquiryCta: "أرسل متطلبات المشروع",
+      heroFeaturedCta: "استعرض 40 موديلًا موصى به", heroInquiryCta: "أرسل متطلبات المشروع",
       heroProofWeight: "اختيار حسب وزن الباب", heroProofSpecs: "مواصفات خاصة بكل موديل", heroProofWhatsapp: "عرض سعر مباشر عبر WhatsApp",
       trustEyebrow: "كتالوج قابل للتحقق ودعم محلي", trustTitle: "دعم المواصفات من تشاوتشينغ، غوانغدونغ.",
       trustSub: "نستخدم المعلومات الموثقة في الكتالوج المراجع فقط، من دون ادعاءات غير مؤكدة عن الشهادات أو الطاقة الإنتاجية أو شعارات العملاء.",
@@ -822,7 +822,7 @@
     de: {
       heroTitleOne: "Türbeschläge.", heroTitleTwo: "Für Ihr Projekt spezifiziert.",
       heroProjectSub: "Beginnen Sie mit Türgewicht, Breite und Anwendung. Prüfen Sie 40 verschiedene Schwerpunktmodelle und senden Sie eine klare Projektanfrage.",
-      heroFeaturedCta: "Featured 40 entdecken", heroInquiryCta: "Projektanforderungen senden",
+      heroFeaturedCta: "40 empfohlene Modelle", heroInquiryCta: "Projektanforderungen senden",
       heroProofWeight: "Auswahl nach Türgewicht", heroProofSpecs: "Modellspezifische Daten", heroProofWhatsapp: "Direktes WhatsApp-Angebot",
       trustEyebrow: "PRÜFBARER KATALOG UND LOKALER SUPPORT", trustTitle: "Spezifikationssupport aus Zhaoqing, Guangdong.",
       trustSub: "Wir verwenden nur bereits im geprüften Katalog dokumentierte Fakten und keine unbestätigten Angaben zu Zertifikaten, Kapazität oder Kundenlogos.",

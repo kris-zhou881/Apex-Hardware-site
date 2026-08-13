@@ -112,7 +112,7 @@ for (const category of categories) {
     <img src="../../${product.media.main}" width="900" height="900" loading="lazy" decoding="async" alt="${escapeHtml(product.title.en)}">
   </a>
   <div class="catalog-product-copy">
-    ${featuredIds.has(product.id) ? '<p class="featured-badge">FEATURED 40</p>' : ""}
+    ${featuredIds.has(product.id) ? '<p class="featured-badge">40 RECOMMENDED MODELS</p>' : ""}
     <p class="catalog-product-family">${escapeHtml(category.en)}</p>
     <h2><a href="${product.slug}.html" ${titleAttributes((language) => localizedProductTitle(product, language))}>${escapeHtml(product.title.en)}</a></h2>
     ${product.model ? `<p class="model-chip" dir="ltr">Model ${escapeHtml(product.model)}</p>` : ""}
