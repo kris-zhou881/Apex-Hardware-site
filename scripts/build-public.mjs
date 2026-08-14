@@ -10,6 +10,8 @@ const publicDirectories = ["assets", "products", "ar", "engineering", "quality"]
 for (const directory of publicDirectories) {
   await cp(join(root, directory), join(output, directory), { recursive: true });
 }
+await mkdir(join(output, "data"), { recursive: true });
+await cp(join(root, "data", "products.json"), join(output, "data", "products.json"));
 for (const file of ["index.html", "robots.txt", "sitemap.xml", ".nojekyll", "google20e989f855ceec71.html"]) {
   await cp(join(root, file), join(output, file));
 }
