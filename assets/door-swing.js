@@ -27,6 +27,7 @@
     if (!Number.isInteger(maximum) || maximum < 1 || maximum > 180) continue;
 
     const initialAngle = Math.round(maximum * 0.38);
+    const photo = panel.querySelector("img");
     panel.innerHTML = `
       <div class="swing-heading"><h2></h2><span class="swing-limit" dir="ltr">0°–${maximum}°</span></div>
       <div class="swing-visuals" dir="ltr" aria-hidden="true">
@@ -35,9 +36,12 @@
           <div class="swing-frame"><div class="swing-leaf"><i></i></div></div>
           <div class="swing-pivot"></div>
         </div>
-        <div class="swing-plan">
-          <span></span>
-          <div class="swing-dial"><i class="swing-plan-leaf"></i></div>
+        <div class="swing-aside">
+          <div class="swing-photo"></div>
+          <div class="swing-plan">
+            <span></span>
+            <div class="swing-dial"><i class="swing-plan-leaf"></i></div>
+          </div>
         </div>
       </div>
       <div class="swing-controls">
@@ -49,19 +53,30 @@
       </div>
       <p class="swing-note"></p>`;
 
+    const photoSlot = panel.querySelector(".swing-photo");
+    if (photo) photoSlot.append(photo);
+    else photoSlot.remove();
+
     const range = panel.querySelector("input");
     const output = panel.querySelector("output");
     const button = panel.querySelector("button");
     let text;
     let angle = initialAngle;
     let frame = null;
+    let visible = false;
+    let playing = true;
+    let playback = null;
+    const holdTime = 650;
+    const closeTime = 2300;
+    const closedTime = 900;
+    const ease = (progress) => (1 - Math.cos(Math.PI * progress)) / 2;
     panel.style.setProperty("--swing-max", `${maximum}deg`);
 
     function updateButton() {
       if (reducedMotion.matches) {
         button.textContent = angle === maximum ? text.close : text.open;
       } else {
-        button.textContent = frame === null ? text.play : text.pause;
+        button.textContent = playing ? text.pause : text.play;
       }
     }
 
@@ -84,14 +99,44 @@
       output.value = `${rounded}°`;
     }
 
-    function stop() {
-      if (frame !== null) cancelAnimationFrame(frame);
-      frame = null;
+    function animate(now) {
+      playback.elapsed += playback.lastFrame === null ? 0 : now - playback.lastFrame;
+      playback.lastFrame = now;
+      const closeStart = playback.openTime + holdTime;
+      const elapsed = playback.elapsed;
+
+      if (elapsed < closeStart) {
+        const progress = ease(Math.min(elapsed / playback.openTime, 1));
+        draw(playback.from + (maximum - playback.from) * progress);
+      } else if (elapsed < closeStart + closeTime) {
+        draw(maximum * (1 - ease((elapsed - closeStart) / closeTime)));
+      } else if (elapsed < closeStart + closeTime + closedTime) {
+        draw(0);
+      } else {
+        draw(0);
+        playback = { from: 0, openTime: 1550, elapsed: 0, lastFrame: now };
+      }
+      frame = requestAnimationFrame(animate);
+    }
+
+    function syncPlayback() {
+      if (playing && visible && !document.hidden && !reducedMotion.matches) {
+        if (frame === null) {
+          playback ||= { from: angle, openTime: 1550, elapsed: 0, lastFrame: null };
+          frame = requestAnimationFrame(animate);
+        }
+      } else if (frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
+        playback.lastFrame = null;
+      }
       updateButton();
     }
 
     range.addEventListener("input", () => {
-      stop();
+      playing = false;
+      syncPlayback();
+      playback = null;
       draw(Number(range.value));
       updateButton();
     });
@@ -102,41 +147,27 @@
         updateButton();
         return;
       }
-      if (frame !== null) {
-        stop();
-        return;
-      }
-
-      const from = angle;
-      const start = performance.now();
-      const openTime = Math.max(500, (1 - from / maximum) * 1250);
-      const closeStart = openTime + 550;
-      const closeTime = 2150;
-      const ease = (progress) => (1 - Math.cos(Math.PI * progress)) / 2;
-
-      function animate(now) {
-        const elapsed = Math.max(0, now - start);
-        if (elapsed >= closeStart + closeTime) {
-          draw(0);
-          stop();
-          return;
-        }
-
-        const nextAngle = elapsed < closeStart
-          ? from + (maximum - from) * ease(Math.min(elapsed / openTime, 1))
-          : maximum * (1 - ease((elapsed - closeStart) / closeTime));
-        draw(nextAngle);
-        frame = requestAnimationFrame(animate);
-      }
-
-      frame = requestAnimationFrame(animate);
-      updateButton();
+      playing = !playing;
+      if (playing) visible = true;
+      syncPlayback();
     });
 
     translate();
     draw(initialAngle);
     panel.hidden = false;
     window.addEventListener("apex:languagechange", translate);
-    reducedMotion.addEventListener("change", stop);
+    document.addEventListener("visibilitychange", syncPlayback);
+    reducedMotion.addEventListener("change", syncPlayback);
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+        syncPlayback();
+      }, { threshold: 0.25 });
+      observer.observe(panel);
+    } else {
+      visible = true;
+      syncPlayback();
+    }
   }
 })();

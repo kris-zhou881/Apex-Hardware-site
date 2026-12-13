@@ -20,8 +20,8 @@ export function pageScripts(rootPrefix) {
 }
 
 export function doorSwingAssets(rootPrefix) {
-  return `<link rel="stylesheet" href="${rootPrefix}assets/door-swing.css">
-  <script src="${rootPrefix}assets/door-swing.js" defer></script>`;
+  return `<link rel="stylesheet" href="${rootPrefix}assets/door-swing.css?v=20261213c">
+  <script src="${rootPrefix}assets/door-swing.js?v=20261213c" defer></script>`;
 }
 
 export function productSwingAngle(product) {
@@ -31,8 +31,9 @@ export function productSwingAngle(product) {
   return angle > 0 && angle <= 180 ? angle : 0;
 }
 
-export function doorSwingPanel(angle, { example = false } = {}) {
-  return `<div class="door-swing" data-door-swing="${angle}"${example ? " data-example" : ""} hidden></div>`;
+export function doorSwingPanel(angle, { example = false, photo = "" } = {}) {
+  const image = photo ? `<img src="${escapeHtml(photo)}" width="900" height="900" loading="lazy" decoding="async" alt="">` : "";
+  return `<div class="door-swing" data-door-swing="${angle}"${example ? " data-example" : ""} hidden>${image}</div>`;
 }
 
 export function dimensionFigures(product, rootPrefix, language = "en") {
