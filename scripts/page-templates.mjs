@@ -16,7 +16,7 @@ export function jsonScript(value) {
 export function pageScripts(rootPrefix) {
   return `<script src="${rootPrefix}assets/site-config.js?v=20260801a"></script>
   <script src="${rootPrefix}assets/tracking.js?v=20260801a" defer></script>
-  <script src="${rootPrefix}assets/inquiry.js?v=20260801a" defer></script>`;
+  <script src="${rootPrefix}assets/inquiry.js?v=20261213a" defer></script>`;
 }
 
 export function languageAlternates(englishUrl, arabicUrl = "") {
@@ -119,6 +119,12 @@ export function floatingWhatsApp(subject = "Apex Hardware product inquiry") {
   return `<a class="floating-whatsapp" href="https://wa.me/8618027164672?text=${text}" target="_blank" rel="noopener noreferrer" aria-label="Contact Apex Hardware on WhatsApp"><span aria-hidden="true">WA</span><b>WhatsApp</b></a>`;
 }
 
+export function englishAdditionalSpecifications(specifications) {
+  return Object.entries(specifications.otherVerifiedFields || {}).filter(
+    ([label, value]) => label && value && !/\p{Script=Han}/u.test(`${label} ${value}`),
+  );
+}
+
 export function productJsonLd(product, category) {
   const data = {
     "@context": "https://schema.org",
@@ -142,7 +148,7 @@ export function productJsonLd(product, category) {
     ["Opening angle", specs.openingAngle],
     ["Glass thickness", specs.glassThickness],
     ["Hold-open function", specs.holdOpen === null ? "" : specs.holdOpen ? "Yes" : "No"],
-    ...Object.entries(specs.otherVerifiedFields || {}),
+    ...englishAdditionalSpecifications(specs),
   ];
   propertyMap.forEach(([name, value]) => {
     if (value) data.additionalProperty.push({ "@type": "PropertyValue", name, value });

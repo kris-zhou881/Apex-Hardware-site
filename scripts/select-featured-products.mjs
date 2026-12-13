@@ -5,11 +5,11 @@ const root = process.cwd();
 const products = JSON.parse(await readFile(join(root, "data", "products.json"), "utf8"));
 
 const quotas = new Map([
-  ["floor-springs", 24],
+  ["floor-springs", 22],
   ["door-closers", 8],
   ["panic-exit-devices", 2],
-  ["glass-door-hardware", 4],
-  ["pull-handles", 2],
+  ["glass-door-hardware", 5],
+  ["pull-handles", 3],
 ]);
 
 function score(product) {

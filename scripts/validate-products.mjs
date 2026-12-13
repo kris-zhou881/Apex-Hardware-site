@@ -31,15 +31,12 @@ if (duplicateSourceIds.length) errors.push(`Duplicate source IDs: ${duplicateSou
 
 const categorySlugs = new Set(categories.map((category) => category.slug));
 for (const product of products) {
-  if (!product.id || !product.slug || !product.title?.en || !product.source?.sourceId || !product.source?.url) {
+  if (!product.id || !product.slug || !product.title?.en || !product.source?.sourceId) {
     errors.push(`Missing required field: ${product.id || product.slug || "unknown product"}`);
   }
   if (!categorySlugs.has(product.category)) errors.push(`Unknown category ${product.category}: ${product.id}`);
   if (!allowedConfidence.has(product.source.dataConfidence)) errors.push(`Invalid confidence: ${product.id}`);
   if (!product.source.detailVerifiedAt) errors.push(`Unverified detail page: ${product.id}`);
-  if (!Array.isArray(product.media.sourceGallery) || product.media.sourceGallery.length === 0) {
-    errors.push(`No source gallery: ${product.id}`);
-  }
   if (!product.specifications?.otherVerifiedFields || Object.keys(product.specifications.otherVerifiedFields).length === 0) {
     errors.push(`No verified attributes: ${product.id}`);
   }

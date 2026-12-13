@@ -1,1 +1,8 @@
 dist/
+
+# Supplier records generated during private catalog review.
+/data/all-products-preview.*
+/data/media-review.json
+/docs/all-products-preview.md
+/docs/media-source-manifest.md
+/docs/backups/

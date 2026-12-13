@@ -126,18 +126,11 @@ ${arabicHeader("../")}
     <div class="hero-copy reveal visible">
       <p class="eyebrow">APEX HARDWARE · تحكم دقيق بالأبواب</p>
       <h1 id="ar-hero-title"><span>تجهيزات أبواب.</span><span>محددة لمشروعك.</span></h1>
-      <p class="hero-intro">ابدأ بوزن الباب وعرضه ونوع التطبيق. استعرض 40 موديلًا مميزًا وغير مكرر ببيانات يمكن التحقق منها، ثم أرسل استفسار مشروع واضحًا.</p>
+      <p class="hero-intro">أرسل وزن الباب وعرضه ونوع الاستخدام لنساعدك في اختيار التجهيزات المناسبة.</p>
       <div class="button-row"><a class="button" href="products/featured/">استعرض 40 موديلًا موصى به ←</a><a class="button button-secondary" href="#contact">أرسل متطلبات المشروع</a></div>
       <div class="hero-proof"><span>اختيار حسب وزن الباب</span><span>مواصفات خاصة بكل موديل</span><span>عرض سعر مباشر عبر WhatsApp</span></div>
     </div>
     <figure class="hero-product"><img src="../assets/images/floor-springs/floor-spring-series-hero.webp" width="1600" height="1000" alt="مفصلة أرضية هيدروليكية من Apex Hardware"></figure>
-  </section>
-
-  <section class="section trust-section" aria-labelledby="ar-trust-title">
-    <div class="container">
-      <header class="section-heading"><p class="eyebrow">كتالوج قابل للتحقق ودعم محلي</p><h2 id="ar-trust-title">دعم المواصفات من تشاوتشينغ، غوانغدونغ.</h2><p>نستخدم المعلومات الموثقة في الكتالوج المراجع فقط، من دون ادعاءات غير مؤكدة عن الشهادات أو الطاقة الإنتاجية أو شعارات العملاء.</p></header>
-      <div class="trust-grid"><article><strong>385</strong><span>سجل منتج تمت مراجعته</span></article><article><strong>12</strong><span>فئة من التجهيزات المعمارية</span></article><article><strong>40</strong><span>موديلًا مميزًا وغير مكرر</span></article><article><strong>غوانغدونغ</strong><span>الموقع المدرج في حي غاوياو، تشاوتشينغ</span></article></div>
-    </div>
   </section>
 
   <section class="section home-products-section" id="products" aria-labelledby="ar-products-title">

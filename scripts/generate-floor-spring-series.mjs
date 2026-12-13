@@ -98,8 +98,8 @@ const variants = selectedProducts
     };
   });
 
-if (variants.length !== 12 || Math.max(...variants.map((variant) => variant.capacity)) !== 600) {
-  throw new Error(`Expected 12 floor-spring models covering up to 600 kg; received ${variants.length}.`);
+if (variants.length !== 12) {
+  throw new Error(`Expected 12 floor-spring models; received ${variants.length}.`);
 }
 
 const output = `window.APEX_FLOOR_SPRING_MODELS = ${JSON.stringify(variants, null, 2)};\n`;

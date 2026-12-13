@@ -15,10 +15,16 @@ const urls = [
   `${base}/assets/styles.css`,
   `${base}/assets/app.js`,
   `${base}/assets/catalog.js`,
-  `${base}/data/products.json`,
 ];
 
 const failures = [];
+const rawCatalogUrl = `${base}/data/products.json`;
+try {
+  const response = await fetch(rawCatalogUrl, { cache: "no-store" });
+  if (![404, 410].includes(response.status)) failures.push({ url: rawCatalogUrl, status: response.status });
+} catch (error) {
+  failures.push({ url: rawCatalogUrl, error: error.message });
+}
 let cursor = 0;
 let checked = 0;
 const workers = Array.from({ length: 12 }, async () => {

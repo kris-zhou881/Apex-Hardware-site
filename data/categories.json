@@ -5,8 +5,8 @@
     "zh": "地弹簧",
     "description": "Concealed hydraulic control for glass, timber and metal doors.",
     "descriptionZh": "适用于玻璃门、木门和金属门的隐藏式液压门控。",
-    "count": 72,
-    "representativeProduct": "hydraulic-floor-spring-up-to-600-kg-1601824312588"
+    "count": 67,
+    "representativeProduct": "hydraulic-floor-spring-1601868884547"
   },
   {
     "slug": "door-closers",
@@ -68,7 +68,7 @@
     "zh": "建筑合页",
     "description": "Hinges and pivots for architectural door applications.",
     "descriptionZh": "适用于建筑门体的合页和枢轴五金。",
-    "count": 6,
+    "count": 8,
     "representativeProduct": "architectural-door-hinge-125-11000031636340"
   },
   {
@@ -77,7 +77,7 @@
     "zh": "建筑铝板",
     "description": "Solid, perforated, carved and honeycomb aluminum panels.",
     "descriptionZh": "实心、穿孔、雕花和蜂窝建筑铝板。",
-    "count": 45,
+    "count": 49,
     "representativeProduct": "aluminum-architectural-panel-1601807265553"
   },
   {
@@ -86,8 +86,8 @@
     "zh": "铝制吊顶系统",
     "description": "Baffle, strip, mesh and acoustic aluminum ceiling systems.",
     "descriptionZh": "方通、条形、网格和吸音铝制吊顶系统。",
-    "count": 47,
-    "representativeProduct": "aluminum-ceiling-system-1601808755861"
+    "count": 45,
+    "representativeProduct": "aluminum-ceiling-system-1601808755186"
   },
   {
     "slug": "aluminum-fencing",
@@ -95,7 +95,7 @@
     "zh": "铝制围栏",
     "description": "Architectural aluminum fencing, privacy screens and garden gates.",
     "descriptionZh": "建筑铝制围栏、隐私屏风和花园门。",
-    "count": 6,
+    "count": 7,
     "representativeProduct": "aluminum-privacy-fence-1601808730410"
   },
   {
@@ -104,7 +104,7 @@
     "zh": "门控配件",
     "description": "Verified door-control accessories that do not fit another main series.",
     "descriptionZh": "无法归入其他主要系列的已核实门控配件。",
-    "count": 15,
-    "representativeProduct": "architectural-door-accessory-1601807318218"
+    "count": 13,
+    "representativeProduct": "architectural-door-accessory-1601807346877"
   }
 ]

@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SITE_URL, localizedProductTitle } from "./catalog-utils.mjs";
-import { breadcrumbs, escapeHtml, footer, header, inquiry, jsonScript, languageAlternates, pageScripts, productJsonLd } from "./page-templates.mjs";
+import { breadcrumbs, englishAdditionalSpecifications, escapeHtml, footer, header, inquiry, jsonScript, languageAlternates, pageScripts, productJsonLd } from "./page-templates.mjs";
 
 const root = process.cwd();
 const products = JSON.parse(await readFile(join(root, "data", "products.json"), "utf8"));
@@ -20,8 +20,7 @@ for (const product of products) {
   const category = categoryMap.get(product.category);
   const specs = product.specifications;
   const isFeatured = featuredIds.has(product.id);
-  const additionalSpecRows = Object.entries(specs.otherVerifiedFields || {})
-    .filter(([label, value]) => label && value)
+  const additionalSpecRows = englishAdditionalSpecifications(specs)
     .map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd dir="auto">${escapeHtml(value)}</dd></div>`)
     .join("");
   const related = products.filter((candidate) => candidate.category === product.category && candidate.id !== product.id).slice(0, 3);

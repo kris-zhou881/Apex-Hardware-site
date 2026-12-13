@@ -2,11 +2,11 @@
   "generatedFrom": "data/products.json",
   "methodology": "One strongest listing per model across the 40 recommended models, ranked by completeness of existing verified specification fields and local product imagery.",
   "quotas": {
-    "floor-springs": 24,
+    "floor-springs": 22,
     "door-closers": 8,
     "panic-exit-devices": 2,
-    "glass-door-hardware": 4,
-    "pull-handles": 2
+    "glass-door-hardware": 5,
+    "pull-handles": 3
   },
   "products": [
     {
@@ -18,35 +18,19 @@
       "evidenceScore": 34
     },
     {
-      "id": "alibaba-1601458907419",
-      "slug": "hydraulic-door-closer-1601458907419",
-      "category": "floor-springs",
-      "model": "KD-63/2",
-      "rankInCategory": 2,
-      "evidenceScore": 34
-    },
-    {
       "id": "alibaba-1600271828976",
       "slug": "hydraulic-floor-spring-up-to-120-kg-bst-65-1600271828976",
       "category": "floor-springs",
       "model": "KD-65",
-      "rankInCategory": 3,
+      "rankInCategory": 2,
       "evidenceScore": 34
-    },
-    {
-      "id": "alibaba-1601666231343",
-      "slug": "hydraulic-floor-spring-up-to-150-kg-1601666231343",
-      "category": "floor-springs",
-      "model": "KD-1063",
-      "rankInCategory": 4,
-      "evidenceScore": 33
     },
     {
       "id": "alibaba-1601680539308",
       "slug": "hydraulic-floor-spring-1601680539308",
       "category": "floor-springs",
       "model": "KD-310A",
-      "rankInCategory": 5,
+      "rankInCategory": 3,
       "evidenceScore": 33
     },
     {
@@ -54,7 +38,7 @@
       "slug": "hydraulic-floor-spring-up-to-300-kg-1601577274690",
       "category": "floor-springs",
       "model": "KD-882",
-      "rankInCategory": 6,
+      "rankInCategory": 4,
       "evidenceScore": 33
     },
     {
@@ -62,7 +46,7 @@
       "slug": "hydraulic-floor-spring-up-to-95-kg-60763886206",
       "category": "floor-springs",
       "model": "KD-63",
-      "rankInCategory": 7,
+      "rankInCategory": 5,
       "evidenceScore": 29
     },
     {
@@ -70,7 +54,7 @@
       "slug": "hydraulic-floor-spring-up-to-130-kg-1601677506942",
       "category": "floor-springs",
       "model": "KD-73",
-      "rankInCategory": 8,
+      "rankInCategory": 6,
       "evidenceScore": 29
     },
     {
@@ -78,7 +62,7 @@
       "slug": "hydraulic-floor-spring-up-to-150-kg-1601459464728",
       "category": "floor-springs",
       "model": "KD-75",
-      "rankInCategory": 9,
+      "rankInCategory": 7,
       "evidenceScore": 29
     },
     {
@@ -86,7 +70,7 @@
       "slug": "hydraulic-floor-spring-1601435107304",
       "category": "floor-springs",
       "model": "KD-84",
-      "rankInCategory": 10,
+      "rankInCategory": 8,
       "evidenceScore": 29
     },
     {
@@ -94,31 +78,15 @@
       "slug": "hydraulic-floor-spring-up-to-300-kg-1601616381661",
       "category": "floor-springs",
       "model": "KD-80",
-      "rankInCategory": 11,
+      "rankInCategory": 9,
       "evidenceScore": 28
-    },
-    {
-      "id": "alibaba-1601824330219",
-      "slug": "hydraulic-floor-spring-up-to-400-kg-1601824330219",
-      "category": "floor-springs",
-      "model": "KD.3001-400",
-      "rankInCategory": 12,
-      "evidenceScore": 26
-    },
-    {
-      "id": "alibaba-1601824312588",
-      "slug": "hydraulic-floor-spring-up-to-600-kg-1601824312588",
-      "category": "floor-springs",
-      "model": "KD.3001-600",
-      "rankInCategory": 13,
-      "evidenceScore": 26
     },
     {
       "id": "alibaba-1601461946963",
       "slug": "hydraulic-floor-spring-up-to-90-kg-1601461946963",
       "category": "floor-springs",
       "model": "KD-28",
-      "rankInCategory": 14,
+      "rankInCategory": 10,
       "evidenceScore": 24
     },
     {
@@ -126,7 +94,15 @@
       "slug": "hydraulic-floor-spring-up-to-90-kg-1601460397171",
       "category": "floor-springs",
       "model": "KD-62",
-      "rankInCategory": 15,
+      "rankInCategory": 11,
+      "evidenceScore": 24
+    },
+    {
+      "id": "alibaba-1601577227435",
+      "slug": "hydraulic-floor-spring-1601577227435",
+      "category": "floor-springs",
+      "model": "KD-63/2",
+      "rankInCategory": 12,
       "evidenceScore": 24
     },
     {
@@ -134,7 +110,7 @@
       "slug": "hydraulic-floor-spring-up-to-130-kg-1601460000148",
       "category": "floor-springs",
       "model": "KD-222",
-      "rankInCategory": 16,
+      "rankInCategory": 13,
       "evidenceScore": 22
     },
     {
@@ -142,7 +118,7 @@
       "slug": "hydraulic-floor-spring-1601452530061",
       "category": "floor-springs",
       "model": "KD-2400",
-      "rankInCategory": 17,
+      "rankInCategory": 14,
       "evidenceScore": 22
     },
     {
@@ -150,7 +126,7 @@
       "slug": "hydraulic-floor-spring-1601680624111",
       "category": "floor-springs",
       "model": "KD-310B",
-      "rankInCategory": 18,
+      "rankInCategory": 15,
       "evidenceScore": 22
     },
     {
@@ -158,7 +134,7 @@
       "slug": "hydraulic-floor-spring-1601679337276",
       "category": "floor-springs",
       "model": "KD-883",
-      "rankInCategory": 19,
+      "rankInCategory": 16,
       "evidenceScore": 22
     },
     {
@@ -166,7 +142,7 @@
       "slug": "hydraulic-floor-spring-1601428753119",
       "category": "floor-springs",
       "model": "KD-25",
-      "rankInCategory": 20,
+      "rankInCategory": 17,
       "evidenceScore": 21
     },
     {
@@ -174,7 +150,7 @@
       "slug": "hydraulic-floor-spring-1601676707367",
       "category": "floor-springs",
       "model": "KD-1001",
-      "rankInCategory": 21,
+      "rankInCategory": 18,
       "evidenceScore": 20
     },
     {
@@ -182,7 +158,7 @@
       "slug": "hydraulic-floor-spring-1601453534536",
       "category": "floor-springs",
       "model": "KD-2500",
-      "rankInCategory": 22,
+      "rankInCategory": 19,
       "evidenceScore": 19
     },
     {
@@ -190,7 +166,7 @@
       "slug": "hydraulic-floor-spring-1601819101341",
       "category": "floor-springs",
       "model": "D-3001",
-      "rankInCategory": 23,
+      "rankInCategory": 20,
       "evidenceScore": 16
     },
     {
@@ -198,8 +174,16 @@
       "slug": "hydraulic-floor-spring-1601868884547",
       "category": "floor-springs",
       "model": "KD-CS-01",
-      "rankInCategory": 24,
+      "rankInCategory": 21,
       "evidenceScore": 16
+    },
+    {
+      "id": "alibaba-1601676757094",
+      "slug": "hydraulic-floor-spring-1601676757094",
+      "category": "floor-springs",
+      "model": "KD-1002",
+      "rankInCategory": 22,
+      "evidenceScore": 15
     },
     {
       "id": "alibaba-1601710607597",
@@ -314,6 +298,14 @@
       "evidenceScore": 24
     },
     {
+      "id": "alibaba-1601469877191",
+      "slug": "glass-door-fitting-1601469877191",
+      "category": "glass-door-hardware",
+      "model": "KD-100",
+      "rankInCategory": 5,
+      "evidenceScore": 24
+    },
+    {
       "id": "alibaba-1601466804194",
       "slug": "pull-handle-1601466804194",
       "category": "pull-handles",
@@ -327,6 +319,14 @@
       "category": "pull-handles",
       "model": "KD-204",
       "rankInCategory": 2,
+      "evidenceScore": 24
+    },
+    {
+      "id": "alibaba-1601658038149",
+      "slug": "ss201-ss304-pull-handle-1601658038149",
+      "category": "pull-handles",
+      "model": "KD-7030",
+      "rankInCategory": 3,
       "evidenceScore": 24
     }
   ]
