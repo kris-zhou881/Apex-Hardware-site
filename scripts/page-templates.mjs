@@ -19,6 +19,22 @@ export function pageScripts(rootPrefix) {
   <script src="${rootPrefix}assets/inquiry.js?v=20261213a" defer></script>`;
 }
 
+export function doorSwingAssets(rootPrefix) {
+  return `<link rel="stylesheet" href="${rootPrefix}assets/door-swing.css">
+  <script src="${rootPrefix}assets/door-swing.js" defer></script>`;
+}
+
+export function productSwingAngle(product) {
+  if (!["floor-springs", "door-closers"].includes(product.category)) return 0;
+  const match = /^(\d{1,3})°$/.exec(product.specifications.openingAngle || "");
+  const angle = match ? Number(match[1]) : 0;
+  return angle > 0 && angle <= 180 ? angle : 0;
+}
+
+export function doorSwingPanel(angle, { example = false } = {}) {
+  return `<div class="door-swing" data-door-swing="${angle}"${example ? " data-example" : ""} hidden></div>`;
+}
+
 export function languageAlternates(englishUrl, arabicUrl = "") {
   if (!arabicUrl) return `<link rel="alternate" hreflang="en" href="${englishUrl}">
   <link rel="alternate" hreflang="x-default" href="${englishUrl}">`;

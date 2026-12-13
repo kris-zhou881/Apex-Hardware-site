@@ -1,0 +1,258 @@
+.door-swing {
+  container-type: inline-size;
+  display: block;
+  margin-block: 32px 0;
+  padding: clamp(16px, 3vw, 34px);
+  border: 1px solid #2c3a40;
+  border-radius: 24px;
+  background: #10191e;
+  color: #f2f1eb;
+  color-scheme: dark;
+}
+
+.door-swing[hidden] {
+  display: none;
+}
+
+.swing-heading,
+.swing-controls,
+.swing-range > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.swing-heading {
+  margin-bottom: 18px;
+}
+
+.door-swing .swing-heading h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(21px, 3.5cqi, 36px);
+  line-height: 1.15;
+}
+
+.swing-limit,
+.swing-range output {
+  color: #fae4b6;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.swing-limit {
+  padding: 5px 10px;
+  border: 1px solid #615545;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.swing-visuals {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #2d3b41;
+  border-radius: 12px;
+}
+
+.swing-scene {
+  position: relative;
+  min-height: clamp(220px, 40cqi, 400px);
+  overflow: hidden;
+  perspective: 760px;
+  perspective-origin: 52% 46%;
+  background:
+    radial-gradient(ellipse at 45% 35%, #385055 0%, #23343a 48%, #152127 100%);
+}
+
+.swing-floor {
+  position: absolute;
+  inset: 79% -30% -75%;
+  transform: rotateX(65deg);
+  transform-origin: top;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, #a0bcc038 47px 48px),
+    repeating-linear-gradient(180deg, transparent 0 46px, #a0bcc038 47px 48px),
+    linear-gradient(#435458, #1d2d31);
+}
+
+.swing-frame {
+  position: absolute;
+  top: 13%;
+  bottom: 19%;
+  left: 37%;
+  width: 32%;
+  border: clamp(3px, 1cqi, 8px) solid #a8b4b2;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(135deg, #658e8b42, #10232b64);
+  box-shadow: 0 0 0 1px #202c31, 14px 8px 40px #0b14197a;
+  transform-style: preserve-3d;
+}
+
+.swing-leaf {
+  position: absolute;
+  inset: 1px 1px 0 0;
+  transform: rotateY(calc(-1 * var(--swing-angle)));
+  transform-origin: left center;
+  border: 2px solid #a7cbc8;
+  border-inline-end: 4px solid #c2d8d2;
+  border-radius: 1px;
+  background: linear-gradient(123deg, #a6dfdb56, #5e9d9b14 44%, #e7fff151 46%, #72aaad38 56%, #a8e9ee13);
+  box-shadow: inset 0 0 20px #a0dcdb22, 1px 0 8px #0d181959;
+}
+
+.swing-leaf i {
+  position: absolute;
+  top: 42%;
+  right: 11%;
+  width: clamp(3px, 1cqi, 7px);
+  height: 24%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #766045, #ffe1a4 55%, #9e8054);
+}
+
+.swing-pivot {
+  position: absolute;
+  bottom: 17%;
+  left: 39%;
+  width: clamp(14px, 5cqi, 48px);
+  height: 6px;
+  transform: translateX(-50%);
+  border: 1px solid #dac08a;
+  border-radius: 50%;
+  background: #a88d60;
+  box-shadow: 0 0 12px #ffe0a840;
+}
+
+.swing-plan {
+  display: grid;
+  min-width: 0;
+  padding: clamp(8px, 2cqi, 22px);
+  align-content: space-between;
+  justify-items: center;
+  border-inline-start: 1px solid #2d3b41;
+  background: #17252b;
+  color: #c2cdcd;
+  text-align: center;
+  font-size: 13px;
+}
+
+.swing-dial {
+  position: relative;
+  width: min(100%, 190px);
+  aspect-ratio: 2;
+  margin-block: 16px clamp(10px, 5cqi, 46px);
+  overflow: hidden;
+}
+
+.swing-dial::before {
+  position: absolute;
+  inset: -100% 0 0;
+  border: 1px solid #658086;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 31%, #65808680 32%, transparent 33%, transparent 65%, #65808680 66%, transparent 67%),
+    repeating-conic-gradient(from 90deg, #65808680 0deg 1deg, transparent 1deg 15deg);
+  content: "";
+}
+
+.swing-dial::after {
+  position: absolute;
+  inset: -100% 0 0;
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, #edc58938 var(--swing-angle), #90adad20 var(--swing-angle) var(--swing-max), transparent var(--swing-max));
+  content: "";
+}
+
+.swing-plan-leaf {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 48%;
+  height: 3px;
+  transform: rotate(var(--swing-angle));
+  transform-origin: left center;
+  border-radius: 2px;
+  background: #f5d493;
+}
+
+.swing-controls {
+  margin-top: 18px;
+}
+
+.swing-range {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  color: #f2f1eb;
+  font-size: 14px;
+}
+
+.swing-range b {
+  font-weight: 550;
+}
+
+.swing-range input {
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  accent-color: #edc589;
+  cursor: pointer;
+}
+
+.swing-play {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #7a6c52;
+  border-radius: 8px;
+  background: #2d2d27;
+  color: #fae4b6;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.swing-play:hover {
+  background: #474030;
+}
+
+.swing-play:focus-visible,
+.swing-range input:focus-visible {
+  outline: 2px solid #fae4b6;
+  outline-offset: 3px;
+}
+
+.door-swing .swing-note {
+  margin: 8px 0 0;
+  color: #aebdbf;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.door-swing-section {
+  padding-block: clamp(25px, 6vw, 80px);
+}
+
+@container (max-width: 390px) {
+  .swing-visuals {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 94px);
+  }
+
+  .swing-scene {
+    min-height: 200px;
+  }
+
+  .swing-frame {
+    left: 36%;
+    width: 38%;
+  }
+
+  .swing-pivot {
+    left: 39%;
+  }
+}

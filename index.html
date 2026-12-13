@@ -31,7 +31,7 @@
       as="image"
       type="image/webp"
     >
-    <link rel="stylesheet" href="assets/styles.css?v=20260731a">
+    <link rel="stylesheet" href="assets/styles.css?v=20261213b">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -50,7 +50,9 @@
         }
       }
     </script>
-    <script src="assets/app.js?v=20261213a" defer></script>
+    <script src="assets/app.js?v=20261213b" defer></script>
+    <link rel="stylesheet" href="assets/door-swing.css">
+    <script src="assets/door-swing.js" defer></script>
     <script src="assets/catalog.js?v=20260731a" defer></script>
     <script src="assets/site-config.js?v=20260801a"></script>
     <script src="assets/tracking.js?v=20260801a" defer></script>
@@ -139,19 +141,19 @@
             <p data-catalog-text="productsIntro">Choose a product family, then narrow the specification for your application.</p>
           </header>
           <div class="home-products-grid">
+            <a class="home-product-family reveal" href="products/floor-springs/">
+              <img src="assets/images/products/floor-springs/hydraulic-floor-spring-up-to-90-kg-1601830920368/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Hydraulic floor spring">
+              <span data-t="navFloorSprings">Floor Springs</span>
+              <i aria-hidden="true">→</i>
+            </a>
+            <a class="home-product-family reveal" href="products/glass-door-hardware/">
+              <img src="assets/images/products/glass-door-hardware/glass-door-fitting-1601469877191/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Glass door patch fitting">
+              <span data-t="homeGlassFittings">Glass Door Fittings</span>
+              <i aria-hidden="true">→</i>
+            </a>
             <a class="home-product-family reveal" href="products/door-closers/">
               <img src="assets/images/products/door-closers/hydraulic-door-closer-1601710695032/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Apex Hardware hydraulic door closer">
               <span data-t="homeDoorClosers">Door Closers</span>
-              <i aria-hidden="true">→</i>
-            </a>
-            <a class="home-product-family reveal" href="products/shower-hardware/">
-              <img src="assets/images/products/shower-hardware/stainless-steel-shower-door-hinge-1600991360730/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Apex Hardware shower door hinge">
-              <span data-t="homeShowerHardware">Shower Hardware</span>
-              <i aria-hidden="true">→</i>
-            </a>
-            <a class="home-product-family reveal" href="products/aluminum-fencing/">
-              <img src="assets/images/products/aluminum-fencing/aluminum-privacy-fence-1601808730410/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Apex Hardware aluminum fencing">
-              <span data-t="homeAluminumFencing">Aluminum Fencing</span>
               <i aria-hidden="true">→</i>
             </a>
           </div>
@@ -212,11 +214,7 @@
               </li>
             </ol>
           </div>
-          <div class="movement-visual reveal" aria-hidden="true">
-            <div class="movement-door"></div>
-            <div class="movement-floor"></div>
-            <div class="movement-spring"></div>
-          </div>
+          <div class="door-swing" data-door-swing="125" data-example hidden></div>
         </div>
       </section>
 
@@ -255,25 +253,6 @@
             <span data-t="weightCta">View all capacities</span>
             <span aria-hidden="true">→</span>
           </a>
-        </div>
-      </section>
-
-      <section class="section motion-section" aria-labelledby="motion-title">
-        <div class="container motion-layout">
-          <div class="motion-demo reveal" aria-hidden="true">
-            <div class="demo-frame">
-              <div class="demo-door"></div>
-            </div>
-            <div class="demo-floor"></div>
-            <div class="demo-control"></div>
-          </div>
-          <div class="section-copy reveal">
-            <p class="eyebrow" data-t="motionEyebrow">QUIET AND CONTROLLED</p>
-            <h2 id="motion-title" data-t="motionTitle">Made to be felt, not heard.</h2>
-            <p data-t="motionSub">
-              Hydraulic control helps the door move with a calm, consistent rhythm through everyday use.
-            </p>
-          </div>
         </div>
       </section>
 

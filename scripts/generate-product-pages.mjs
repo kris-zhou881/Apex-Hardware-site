@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SITE_URL, localizedProductTitle } from "./catalog-utils.mjs";
-import { breadcrumbs, englishAdditionalSpecifications, escapeHtml, footer, header, inquiry, jsonScript, languageAlternates, pageScripts, productJsonLd } from "./page-templates.mjs";
+import { breadcrumbs, doorSwingAssets, doorSwingPanel, englishAdditionalSpecifications, escapeHtml, footer, header, inquiry, jsonScript, languageAlternates, pageScripts, productJsonLd, productSwingAngle } from "./page-templates.mjs";
 
 const root = process.cwd();
 const products = JSON.parse(await readFile(join(root, "data", "products.json"), "utf8"));
@@ -19,6 +19,7 @@ function specRow(label, value, key) {
 for (const product of products) {
   const category = categoryMap.get(product.category);
   const specs = product.specifications;
+  const swingAngle = productSwingAngle(product);
   const isFeatured = featuredIds.has(product.id);
   const additionalSpecRows = englishAdditionalSpecifications(specs)
     .map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd dir="auto">${escapeHtml(value)}</dd></div>`)
@@ -81,7 +82,7 @@ for (const product of products) {
   <script type="application/ld+json">${jsonScript(crumb)}</script>
   <script src="../../assets/app.js?v=20260731a" defer></script>
   <script src="../../assets/catalog.js?v=20260731a" defer></script>
-  ${pageScripts("../../")}
+  ${pageScripts("../../")}${swingAngle ? `\n  ${doorSwingAssets("../../")}` : ""}
 </head>
 <body data-catalog-mode="detail">
   <div class="scroll-progress" aria-hidden="true"></div>
@@ -127,7 +128,7 @@ for (const product of products) {
         <p class="data-confidence-note" data-catalog-text="dataNote">Only explicitly confirmed listing data is shown. Contact us to verify missing fields before specification.</p>
       </div>
     </section>
-    ${isFeatured ? `<section class="detail-section shortlist-section" aria-labelledby="shortlist-title"><div class="container"><p class="eyebrow">RECOMMENDED MODEL</p><h2 id="shortlist-title">Why this model is recommended</h2><div class="shortlist-grid">${featureBits.map((feature) => `<article><span>${escapeHtml(feature.label)}</span><strong dir="ltr">${escapeHtml(feature.value)}</strong></article>`).join("")}<article><span>Selection basis</span><strong>Clear model identity and stronger verified listing detail</strong></article></div><p class="data-confidence-note">Selection is based only on information already present in the reviewed catalog. Final project suitability must be confirmed before ordering.</p></div></section>` : ""}
+    ${swingAngle ? `<section class="door-swing-section"><div class="container">${doorSwingPanel(swingAngle)}</div></section>\n    ` : ""}${isFeatured ? `<section class="detail-section shortlist-section" aria-labelledby="shortlist-title"><div class="container"><p class="eyebrow">RECOMMENDED MODEL</p><h2 id="shortlist-title">Why this model is recommended</h2><div class="shortlist-grid">${featureBits.map((feature) => `<article><span>${escapeHtml(feature.label)}</span><strong dir="ltr">${escapeHtml(feature.value)}</strong></article>`).join("")}<article><span>Selection basis</span><strong>Clear model identity and stronger verified listing detail</strong></article></div><p class="data-confidence-note">Selection is based only on information already present in the reviewed catalog. Final project suitability must be confirmed before ordering.</p></div></section>` : ""}
     ${related.length ? `<section class="detail-section related-section" aria-labelledby="related-title"><div class="container"><h2 id="related-title" data-catalog-text="related">Related products</h2><div class="related-grid">${relatedCards}</div></div></section>` : ""}
     ${inquiry("../../", `${product.title.en}${product.model ? ` — ${product.model}` : ""}`, { compact: true })}
   </main>
