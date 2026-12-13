@@ -35,6 +35,18 @@ export function doorSwingPanel(angle, { example = false } = {}) {
   return `<div class="door-swing" data-door-swing="${angle}"${example ? " data-example" : ""} hidden></div>`;
 }
 
+export function dimensionFigures(product, rootPrefix, language = "en") {
+  if (!product.media.dimensions?.length) return "";
+  const caption = language === "ar"
+    ? "مخطط الأبعاد المرجعية. يُرجى تأكيد أبعاد التركيب قبل الطلب."
+    : "Reference envelope. Confirm installation dimensions before ordering.";
+  const alt = `${product.model} · ${product.specifications.dimensions}`;
+  return product.media.dimensions.map((path) => `<figure class="catalog-dimension-figure">
+    <img src="${rootPrefix}${escapeHtml(path)}" width="1000" height="560" loading="lazy" alt="${escapeHtml(alt)}">
+    <figcaption>${caption}</figcaption>
+  </figure>`).join("\n");
+}
+
 export function languageAlternates(englishUrl, arabicUrl = "") {
   if (!arabicUrl) return `<link rel="alternate" hreflang="en" href="${englishUrl}">
   <link rel="alternate" hreflang="x-default" href="${englishUrl}">`;
@@ -51,7 +63,7 @@ export function header(rootPrefix, current = "") {
     <a class="brand brand-logo" href="${rootPrefix}" aria-label="Apex Hardware"><img class="brand-logo-image" src="${rootPrefix}assets/apex-hardware-logo.png" width="560" height="430" alt="Apex Hardware"></a>
     <div class="desktop-nav">
       <a href="${rootPrefix}products/"${productsCurrent} data-t="navProducts">Products</a>
-      <a href="${rootPrefix}products/featured/">40 Recommended Models</a>
+      <a href="${rootPrefix}products/featured/">Recommended Models</a>
       <a href="${rootPrefix}products/floor-springs/"${floorCurrent} data-t="navFloorSprings">Floor Springs</a>
       <a href="${rootPrefix}engineering/" data-t="engineering">Engineering</a>
       <a href="${rootPrefix}quality/" data-t="quality">Quality</a>
@@ -68,7 +80,7 @@ export function header(rootPrefix, current = "") {
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="${rootPrefix}products/" data-t="navProducts">Products</a>
-      <a href="${rootPrefix}products/featured/">40 Recommended Models</a>
+      <a href="${rootPrefix}products/featured/">Recommended Models</a>
       <a href="${rootPrefix}products/floor-springs/" data-t="navFloorSprings">Floor Springs</a>
       <a href="${rootPrefix}engineering/" data-t="engineering">Engineering</a>
       <a href="${rootPrefix}quality/" data-t="quality">Quality</a>

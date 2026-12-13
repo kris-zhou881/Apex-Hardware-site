@@ -752,7 +752,7 @@
     en: {
       heroTitleOne: "Door hardware.", heroTitleTwo: "Specified for your project.",
       heroProjectSub: "Tell us your door weight, door width and application so we can help you choose the right hardware.",
-      heroFeaturedCta: "Explore 40 Recommended Models", heroInquiryCta: "Send project requirements",
+      heroFeaturedCta: "Explore Recommended Models", heroInquiryCta: "Send project requirements",
       heroProofWeight: "Selection by door weight", heroProofSpecs: "Model-specific specifications", heroProofWhatsapp: "Direct WhatsApp quotation",
       homeDoorClosers: "Door Closers", homeGlassFittings: "Glass Door Fittings", homeAluminumFencing: "Aluminum Fencing",
       homeContactTitle: "Get a project-ready quotation.",
@@ -762,7 +762,7 @@
     zh: {
       heroTitleOne: "门控五金。", heroTitleTwo: "为您的项目精准选型。",
       heroProjectSub: "告诉我们门重、门宽和用途，我们可以帮你选择合适的五金。",
-      heroFeaturedCta: "查看精选 40", heroInquiryCta: "发送项目要求",
+      heroFeaturedCta: "查看精选型号", heroInquiryCta: "发送项目要求",
       heroProofWeight: "按门重选型", heroProofSpecs: "型号专属参数", heroProofWhatsapp: "WhatsApp 直接询价",
       homeDoorClosers: "闭门器", homeGlassFittings: "玻璃门夹", homeAluminumFencing: "铝合金围栏",
       homeContactTitle: "获取可用于项目推进的报价。",
@@ -771,8 +771,8 @@
     },
     es: {
       heroTitleOne: "Herrajes para puertas.", heroTitleTwo: "Especificados para su proyecto.",
-      heroProjectSub: "Empiece por el peso, el ancho y la aplicación de la puerta. Revise 40 modelos prioritarios distintos y envíe una consulta de proyecto clara.",
-      heroFeaturedCta: "Explorar los 40 destacados", heroInquiryCta: "Enviar requisitos del proyecto",
+      heroProjectSub: "Empiece por el peso, el ancho y la aplicación de la puerta. Revise modelos prioritarios distintos y envíe una consulta de proyecto clara.",
+      heroFeaturedCta: "Explorar los destacados", heroInquiryCta: "Enviar requisitos del proyecto",
       heroProofWeight: "Selección por peso de puerta", heroProofSpecs: "Especificaciones por modelo", heroProofWhatsapp: "Cotización directa por WhatsApp",
       homeDoorClosers: "Cierrapuertas", homeGlassFittings: "Herrajes para puertas de vidrio", homeAluminumFencing: "Cercas de aluminio",
       homeContactTitle: "Obtenga una cotización lista para su proyecto.",
@@ -781,8 +781,8 @@
     },
     ar: {
       heroTitleOne: "تجهيزات أبواب.", heroTitleTwo: "محددة لمشروعك.",
-      heroProjectSub: "ابدأ بوزن الباب وعرضه ونوع التطبيق. راجع 40 موديلًا مميزًا وغير مكرر، ثم أرسل استفسار مشروع واضحًا.",
-      heroFeaturedCta: "استعرض 40 موديلًا موصى به", heroInquiryCta: "أرسل متطلبات المشروع",
+      heroProjectSub: "ابدأ بوزن الباب وعرضه ونوع التطبيق. واطّلع على الموديلات المتاحة قبل إرسال استفسارك.",
+      heroFeaturedCta: "استعرض الموديلات المختارة", heroInquiryCta: "أرسل متطلبات المشروع",
       heroProofWeight: "اختيار حسب وزن الباب", heroProofSpecs: "مواصفات خاصة بكل موديل", heroProofWhatsapp: "عرض سعر مباشر عبر WhatsApp",
       homeDoorClosers: "غوالق الأبواب", homeGlassFittings: "ملحقات الأبواب الزجاجية", homeAluminumFencing: "أسوار الألومنيوم",
       homeContactTitle: "احصل على عرض سعر جاهز لمشروعك.",
@@ -791,8 +791,8 @@
     },
     fr: {
       heroTitleOne: "Quincaillerie de porte.", heroTitleTwo: "Spécifiée pour votre projet.",
-      heroProjectSub: "Commencez par le poids, la largeur et l’application de la porte. Consultez 40 modèles prioritaires distincts, puis envoyez une demande claire.",
-      heroFeaturedCta: "Découvrir les 40 modèles", heroInquiryCta: "Envoyer les exigences du projet",
+      heroProjectSub: "Commencez par le poids, la largeur et l’application de la porte. Consultez les modèles recommandés, puis envoyez une demande claire.",
+      heroFeaturedCta: "Découvrir les modèles", heroInquiryCta: "Envoyer les exigences du projet",
       heroProofWeight: "Sélection par poids de porte", heroProofSpecs: "Spécifications par modèle", heroProofWhatsapp: "Devis direct sur WhatsApp",
       homeDoorClosers: "Ferme-portes", homeGlassFittings: "Ferrures pour portes vitrées", homeAluminumFencing: "Clôtures en aluminium",
       homeContactTitle: "Obtenez un devis prêt pour votre projet.",
@@ -801,8 +801,8 @@
     },
     de: {
       heroTitleOne: "Türbeschläge.", heroTitleTwo: "Für Ihr Projekt spezifiziert.",
-      heroProjectSub: "Beginnen Sie mit Türgewicht, Breite und Anwendung. Prüfen Sie 40 verschiedene Schwerpunktmodelle und senden Sie eine klare Projektanfrage.",
-      heroFeaturedCta: "40 empfohlene Modelle", heroInquiryCta: "Projektanforderungen senden",
+      heroProjectSub: "Beginnen Sie mit Türgewicht, Breite und Anwendung. Prüfen Sie verschiedene Schwerpunktmodelle und senden Sie eine klare Projektanfrage.",
+      heroFeaturedCta: "Empfohlene Modelle", heroInquiryCta: "Projektanforderungen senden",
       heroProofWeight: "Auswahl nach Türgewicht", heroProofSpecs: "Modellspezifische Daten", heroProofWhatsapp: "Direktes WhatsApp-Angebot",
       homeDoorClosers: "Türschließer", homeGlassFittings: "Beschläge für Glastüren", homeAluminumFencing: "Aluminiumzäune",
       homeContactTitle: "Erhalten Sie ein projektfertiges Angebot.",
@@ -811,8 +811,8 @@
     },
     pt: {
       heroTitleOne: "Ferragens para portas.", heroTitleTwo: "Especificadas para o seu projeto.",
-      heroProjectSub: "Comece pelo peso, largura e aplicação da porta. Reveja 40 modelos prioritários distintos e envie uma consulta de projeto clara.",
-      heroFeaturedCta: "Explorar os 40 destaques", heroInquiryCta: "Enviar requisitos do projeto",
+      heroProjectSub: "Comece pelo peso, largura e aplicação da porta. Reveja modelos prioritários distintos e envie uma consulta de projeto clara.",
+      heroFeaturedCta: "Explorar os destaques", heroInquiryCta: "Enviar requisitos do projeto",
       heroProofWeight: "Seleção por peso da porta", heroProofSpecs: "Especificações por modelo", heroProofWhatsapp: "Cotação direta por WhatsApp",
       homeDoorClosers: "Molas aéreas", homeGlassFittings: "Ferragens para portas de vidro", homeAluminumFencing: "Vedações de alumínio",
       homeContactTitle: "Obtenha uma cotação pronta para o projeto.",
@@ -821,8 +821,8 @@
     },
     ru: {
       heroTitleOne: "Дверная фурнитура.", heroTitleTwo: "Подобрана для вашего проекта.",
-      heroProjectSub: "Начните с веса, ширины и назначения двери. Изучите 40 разных приоритетных моделей и отправьте один понятный запрос по проекту.",
-      heroFeaturedCta: "Смотреть 40 моделей", heroInquiryCta: "Отправить требования проекта",
+      heroProjectSub: "Начните с веса, ширины и назначения двери. Изучите рекомендуемые модели и отправьте один понятный запрос по проекту.",
+      heroFeaturedCta: "Смотреть модели", heroInquiryCta: "Отправить требования проекта",
       heroProofWeight: "Выбор по весу двери", heroProofSpecs: "Характеристики каждой модели", heroProofWhatsapp: "Предложение напрямую в WhatsApp",
       homeDoorClosers: "Дверные доводчики", homeGlassFittings: "Фурнитура для стеклянных дверей", homeAluminumFencing: "Алюминиевые ограждения",
       homeContactTitle: "Получите предложение, готовое для проекта.",

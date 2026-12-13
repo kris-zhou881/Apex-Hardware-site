@@ -99,4 +99,3 @@ Mixed strategy: soft tonal section shifts, light dividers, and restrained shadow
 | Item | Location | Status / exit |
 |---|---|---|
 | Some legacy values predate this token contract and remain raw in the stylesheet. | `assets/styles.css` | Pre-existing; consolidate only in a dedicated visual-regression change. New work reuses existing classes and tokens. |
-| The legacy four-model `assets/products.js` dataset remains for compatibility, while the public Floor Springs grid is generated from reviewed catalog data. | `assets/products.js` | Remove only after confirming no external consumers rely on it. |

@@ -2865,3 +2865,24 @@ body.inquiry-form-in-view .floating-social {
   .consent-banner > div .button { flex: 1; }
 
 }
+
+.catalog-dimension-figure {
+  max-width: 760px;
+  margin: 26px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.catalog-dimension-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.catalog-dimension-figure figcaption {
+  padding: 12px 18px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}

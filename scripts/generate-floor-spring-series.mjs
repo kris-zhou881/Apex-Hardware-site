@@ -98,9 +98,7 @@ const variants = selectedProducts
     };
   });
 
-if (variants.length !== 12) {
-  throw new Error(`Expected 12 floor-spring models; received ${variants.length}.`);
-}
+
 
 const output = `window.APEX_FLOOR_SPRING_MODELS = ${JSON.stringify(variants, null, 2)};\n`;
 await writeFile(join(root, "assets", "floor-spring-models.js"), output);

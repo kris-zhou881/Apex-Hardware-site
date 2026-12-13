@@ -1,20 +1,5 @@
 window.APEX_FLOOR_SPRING_MODELS = [
   {
-    "key": "catalog-1601830920368",
-    "model": "KD-220",
-    "capacity": 90,
-    "weight": "90 kg",
-    "width": "",
-    "angle": "",
-    "size": "",
-    "material": "Stainless steel",
-    "use": "Glass doors",
-    "position": "KD-220 Hydraulic Floor Spring · Up to 90 kg · Glass doors",
-    "image": "../../assets/images/products/floor-springs/hydraulic-floor-spring-up-to-90-kg-1601830920368/main.avif",
-    "href": "hydraulic-floor-spring-up-to-90-kg-1601830920368.html",
-    "sourceId": "1601830920368"
-  },
-  {
     "key": "catalog-60763886206",
     "model": "KD-63",
     "capacity": 95,
@@ -28,36 +13,6 @@ window.APEX_FLOOR_SPRING_MODELS = [
     "image": "../../assets/images/products/floor-springs/hydraulic-floor-spring-up-to-95-kg-60763886206/main.avif",
     "href": "hydraulic-floor-spring-up-to-95-kg-60763886206.html",
     "sourceId": "60763886206"
-  },
-  {
-    "key": "catalog-1601461949956",
-    "model": "KD-62",
-    "capacity": 100,
-    "weight": "100 kg",
-    "width": "",
-    "angle": "105°",
-    "size": "",
-    "material": "",
-    "use": "Glass doors",
-    "position": "KD-62 Hydraulic Floor Spring · Up to 100 kg · Glass doors",
-    "image": "../../assets/images/products/floor-springs/hydraulic-floor-spring-1601461949956/main.avif",
-    "href": "hydraulic-floor-spring-1601461949956.html",
-    "sourceId": "1601461949956"
-  },
-  {
-    "key": "catalog-1601680539308",
-    "model": "KD-310A",
-    "capacity": 110,
-    "weight": "110 kg",
-    "width": "≤ 1100 mm",
-    "angle": "150°",
-    "size": "216 × 90 × 35 mm",
-    "material": "",
-    "use": "Timber doors",
-    "position": "KD-310A Hydraulic Floor Spring · Up to 110 kg · Timber doors",
-    "image": "../../assets/images/products/floor-springs/hydraulic-floor-spring-1601680539308/main.avif",
-    "href": "hydraulic-floor-spring-1601680539308.html",
-    "sourceId": "1601680539308"
   },
   {
     "key": "catalog-1600271828976",
@@ -81,8 +36,8 @@ window.APEX_FLOOR_SPRING_MODELS = [
     "weight": "130 kg",
     "width": "≤ 1300 mm",
     "angle": "125°",
-    "size": "",
-    "material": "",
+    "size": "295 × 150 × 52 mm",
+    "material": "Iron with 201 or 304 stainless steel",
     "use": "Glass doors",
     "position": "KD-73 Hydraulic Floor Spring · Up to 130 kg · Glass doors",
     "image": "../../assets/images/products/floor-springs/hydraulic-floor-spring-up-to-130-kg-1601677506942/main.avif",
@@ -96,8 +51,8 @@ window.APEX_FLOOR_SPRING_MODELS = [
     "weight": "130 kg",
     "width": "≤ 1300 mm",
     "angle": "125°",
-    "size": "",
-    "material": "",
+    "size": "295 × 150 × 52 mm",
+    "material": "Iron with 201 or 304 stainless steel",
     "use": "Glass doors, Timber doors",
     "position": "KD-84 Hydraulic Floor Spring · Up to 130 kg · Glass doors / Timber doors",
     "image": "../../assets/images/products/floor-springs/hydraulic-floor-spring-1601435107304/main.avif",
@@ -163,20 +118,5 @@ window.APEX_FLOOR_SPRING_MODELS = [
     "image": "../../assets/images/products/floor-springs/hydraulic-floor-spring-1601679337276/main.avif",
     "href": "hydraulic-floor-spring-1601679337276.html",
     "sourceId": "1601679337276"
-  },
-  {
-    "key": "catalog-1601452530061",
-    "model": "KD-2400",
-    "capacity": 500,
-    "weight": "500 kg",
-    "width": "",
-    "angle": "125°",
-    "size": "",
-    "material": "",
-    "use": "Glass doors, Fire doors",
-    "position": "KD-2400 Hydraulic Floor Spring · Up to 500 kg · Glass doors / Fire doors",
-    "image": "../../assets/images/products/floor-springs/hydraulic-floor-spring-1601452530061/main.avif",
-    "href": "hydraulic-floor-spring-1601452530061.html",
-    "sourceId": "1601452530061"
   }
 ];

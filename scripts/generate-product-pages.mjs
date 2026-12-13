@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SITE_URL, localizedProductTitle } from "./catalog-utils.mjs";
-import { breadcrumbs, doorSwingAssets, doorSwingPanel, englishAdditionalSpecifications, escapeHtml, footer, header, inquiry, jsonScript, languageAlternates, pageScripts, productJsonLd, productSwingAngle } from "./page-templates.mjs";
+import { breadcrumbs, dimensionFigures, doorSwingAssets, doorSwingPanel, englishAdditionalSpecifications, escapeHtml, footer, header, inquiry, jsonScript, languageAlternates, pageScripts, productJsonLd, productSwingAngle } from "./page-templates.mjs";
 
 const root = process.cwd();
 const products = JSON.parse(await readFile(join(root, "data", "products.json"), "utf8"));
@@ -94,7 +94,7 @@ for (const product of products) {
         <div class="detail-hero-grid">
           <div class="detail-copy reveal visible">
             <p class="eyebrow">${escapeHtml(category.en.toUpperCase())}</p>
-            ${isFeatured ? '<p class="featured-badge">40 RECOMMENDED MODELS</p>' : ""}
+            ${isFeatured ? '<p class="featured-badge">RECOMMENDED MODELS</p>' : ""}
             <h1 ${localizedTitleAttributes}>${escapeHtml(product.title.en)}</h1>
             <p class="detail-position">${escapeHtml(category.description)}</p>
             <div class="button-row">${modelLine}<a class="button" href="#contact">Request this model <span aria-hidden="true">→</span></a></div>
@@ -125,6 +125,7 @@ for (const product of products) {
           ${specRow("Hold-open function", specs.holdOpen === null ? "" : specs.holdOpen ? "Yes" : "No", "holdOpen")}
           ${additionalSpecRows}
         </dl>
+        ${dimensionFigures(product, "../../")}
         <p class="data-confidence-note" data-catalog-text="dataNote">Only explicitly confirmed listing data is shown. Contact us to verify missing fields before specification.</p>
       </div>
     </section>
