@@ -517,17 +517,17 @@ h3 {
   z-index: 3;
   overflow: hidden;
   border-radius: 44px 44px 0 0;
-  background: #101012;
-  box-shadow: 0 -22px 70px rgba(0, 0, 0, .14);
-  color: #f5f5f7;
+  background: #f4f5f6;
+  box-shadow: 0 -18px 54px rgba(46, 53, 62, .06);
+  color: var(--text-primary);
 }
 
 .engineering-section .eyebrow {
-  color: #5ac8fa;
+  color: #356486;
 }
 
 .engineering-section .section-copy > p:last-child {
-  color: #a1a1a6;
+  color: var(--text-secondary);
 }
 
 .engineering-layout {
@@ -547,18 +547,18 @@ h3 {
   display: grid;
   min-height: 78px;
   padding: 18px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid var(--line);
   grid-template-columns: 42px 1fr;
   align-items: center;
   gap: 14px;
 }
 
 .feature-list li:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid var(--line);
 }
 
 .feature-list span {
-  color: #5ac8fa;
+  color: #356486;
   font-size: 12px;
   letter-spacing: 0.08em;
 }
@@ -566,6 +566,10 @@ h3 {
 .feature-list strong {
   font-size: 17px;
   font-weight: 550;
+}
+
+#door-swing {
+  scroll-margin-top: calc(var(--nav-height) + 14px);
 }
 
 .weight-section {
