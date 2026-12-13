@@ -80,12 +80,13 @@
 
     document.querySelectorAll(".floating-whatsapp").forEach((link) => {
       link.setAttribute("aria-label", text.whatsappAria);
+      link.title = "WhatsApp";
     });
   }
 
   const socialLinks = [
-    ["Facebook", "FB", "https://www.facebook.com/profile.php?id=100083240988881"],
-    ["Instagram", "IG", "https://www.instagram.com/98.506460/"],
+    ["Facebook", "https://www.facebook.com/profile.php?id=100083240988881"],
+    ["Instagram", "https://www.instagram.com/98.506460/"],
   ];
 
   function ensureFloatingSocial() {
@@ -93,19 +94,14 @@
     if (!floatingSocial) {
       floatingSocial = document.createElement("div");
       floatingSocial.className = "floating-social";
-      socialLinks.forEach(([label, shortLabel, href]) => {
+      socialLinks.forEach(([label, href]) => {
         const link = document.createElement("a");
         link.className = `floating-social-link floating-${label.toLowerCase()}`;
         link.href = href;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.dataset.socialLabel = label;
-        const badge = document.createElement("span");
-        badge.setAttribute("aria-hidden", "true");
-        badge.textContent = shortLabel;
-        const linkText = document.createElement("b");
-        linkText.textContent = label;
-        link.append(badge, linkText);
+        link.title = label;
         floatingSocial.append(link);
       });
       document.body.append(floatingSocial);

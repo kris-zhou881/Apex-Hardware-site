@@ -48,6 +48,7 @@
     qualityCardTwoText:
       "Hydraulic control supports a composed opening and return.",
     qualityCardThree: "Application ready",
+    qualityApplicationIllustration: "Application illustration",
     qualityCardThreeText:
       "Options for different door weights, widths and materials.",
     oemEyebrow: "OEM / ODM",
@@ -168,6 +169,7 @@
       qualityCardTwo: "精准运动",
       qualityCardTwoText: "液压控制带来从容的开启与回位。",
       qualityCardThree: "适配应用",
+      qualityApplicationIllustration: "应用示意",
       qualityCardThreeText: "按不同门重、门宽和门体材料提供选择。",
       oemEyebrow: "OEM / ODM",
       oemTitle: "为您的项目而做。",

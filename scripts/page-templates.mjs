@@ -16,7 +16,7 @@ export function jsonScript(value) {
 export function pageScripts(rootPrefix) {
   return `<script src="${rootPrefix}assets/site-config.js?v=20260801a"></script>
   <script src="${rootPrefix}assets/tracking.js?v=20260801a" defer></script>
-  <script src="${rootPrefix}assets/inquiry.js?v=20261213a" defer></script>`;
+  <script src="${rootPrefix}assets/inquiry.js?v=20261213e" defer></script>`;
 }
 
 export function doorSwingAssets(rootPrefix) {

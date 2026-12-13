@@ -77,7 +77,7 @@ for (const product of products) {
   <meta property="og:url" content="${SITE_URL}/products/${category.slug}/${product.slug}.html">
   <meta property="og:image" content="${SITE_URL}/${product.media.main}">
   <link rel="preload" href="../../${product.media.main}" as="image" type="${preloadType}">
-  <link rel="stylesheet" href="../../assets/styles.css?v=20260731a">
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261213e">
   <script type="application/ld+json">${jsonScript(productLd)}</script>
   <script type="application/ld+json">${jsonScript(crumb)}</script>
   <script src="../../assets/app.js?v=20260731a" defer></script>
