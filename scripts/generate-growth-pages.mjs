@@ -50,7 +50,7 @@ function specBits(product, language = "en") {
 }
 
 function experienceAssets(prefix) {
-  return `<link rel="stylesheet" href="${prefix}assets/experience.css?v=20261215a">
+  return `<link rel="stylesheet" href="${prefix}assets/experience.css?v=20261215b">
   <script src="${prefix}assets/experience.js?v=20261215a" defer></script>`;
 }
 
@@ -66,7 +66,7 @@ function categoryLabel(category, language) {
 function galleryTile(href, image, label) {
   return `<a class="gallery-tile" href="${href}">
     <span class="gallery-tile-media"><img src="${image}" width="900" height="900" alt="" loading="lazy" decoding="async" data-scroll-drift="7"></span>
-    <span class="gallery-tile-copy">${label}<span class="gallery-arrow" aria-hidden="true">↗</span></span>
+    <span class="gallery-tile-copy">${label}<span class="gallery-arrow" aria-hidden="true"></span></span>
   </a>`;
 }
 

@@ -233,9 +233,17 @@
 }
 
 .gallery-arrow {
+  width: 6px;
+  height: 6px;
   flex: none;
-  color: #365473;
-  font-size: 14px;
+  margin-inline-end: 3px;
+  border-block-start: 1.5px solid #365473;
+  border-inline-end: 1.5px solid #365473;
+  transform: rotate(45deg);
+}
+
+[dir="rtl"] .gallery-arrow {
+  transform: rotate(-45deg);
 }
 
 .gallery-product-list {
