@@ -12,7 +12,9 @@ const categoryMap = new Map(categories.map((category) => [category.slug, categor
 const featured = featuredData.products.map((item) => productMap.get(item.id)).filter(Boolean);
 
 const categoryOrder = categories.map((category) => category.slug);
-const categoryCounts = Object.fromEntries(categoryOrder.map((slug) => [slug, featured.filter((product) => product.category === slug).length]));
+const featuredByCategory = new Map(categoryOrder.map((slug) => [
+  slug, featured.filter((product) => product.category === slug),
+]));
 
 function arabicSpecValue(value = "") {
   return String(value)
@@ -47,12 +49,51 @@ function specBits(product, language = "en") {
   return bits.slice(0, 3);
 }
 
-function englishCard(product) {
-  const category = categoryMap.get(product.category);
-  return `<article class="catalog-product-card is-featured reveal">
-  <a class="catalog-product-media" href="../${product.category}/${product.slug}.html"><img src="../../${product.media.main}" width="900" height="900" loading="lazy" decoding="async" alt="${escapeHtml(product.title.en)}"></a>
-  <div class="catalog-product-copy"><p class="featured-badge">RECOMMENDED MODELS</p><p class="catalog-product-family">${escapeHtml(category.en)}</p><h2><a href="../${product.category}/${product.slug}.html">${escapeHtml(product.title.en)}</a></h2><p class="model-chip" dir="ltr">Model ${escapeHtml(product.model || product.source.sourceId)}</p><p class="catalog-spec-line" dir="ltr">${escapeHtml(specBits(product).join(" · ") || "Specifications on request")}</p><a class="text-link" href="../${product.category}/${product.slug}.html">View verified details <span aria-hidden="true">→</span></a></div>
-</article>`;
+function experienceAssets(prefix) {
+  return `<link rel="stylesheet" href="${prefix}assets/experience.css?v=20261215a">
+  <script src="${prefix}assets/experience.js?v=20261215a" defer></script>`;
+}
+
+function categoryLabel(category, language) {
+  const label = escapeHtml(localizedCategoryTitle(category, language));
+  if (language === "ar") return `<span>${label}</span>`;
+  const translations = ["en", "zh", "es", "ar", "fr", "de", "pt", "ru"]
+    .map((locale) => `data-title-${locale}="${escapeHtml(localizedCategoryTitle(category, locale))}"`)
+    .join(" ");
+  return `<span ${translations}>${label}</span>`;
+}
+
+function galleryTile(href, image, label) {
+  return `<a class="gallery-tile" href="${href}">
+    <span class="gallery-tile-media"><img src="${image}" width="900" height="900" alt="" loading="lazy" decoding="async" data-scroll-drift="7"></span>
+    <span class="gallery-tile-copy">${label}<span class="gallery-arrow" aria-hidden="true">↗</span></span>
+  </a>`;
+}
+
+function galleryFamilies(language, rootPrefix) {
+  return categories.map((category) => {
+    const items = featuredByCategory.get(category.slug);
+    if (!items.length) return "";
+    const representative = items.find((product) => product.slug === category.representativeProduct) || items[0];
+    const href = language === "ar" ? `#${category.slug}` : `../${category.slug}/`;
+    return galleryTile(href, `${rootPrefix}${representative.media.main}`, categoryLabel(category, language));
+  }).join("\n");
+}
+
+function galleryGroups(language, rootPrefix) {
+  return categories.map((category) => {
+    const items = featuredByCategory.get(category.slug);
+    if (!items.length) return "";
+    const tiles = items.map((product) => galleryTile(
+      `../${product.category}/${product.slug}.html`,
+      `${rootPrefix}${product.media.main}`,
+      `<span dir="ltr">${escapeHtml(product.model || product.source.sourceId)}</span>`,
+    )).join("\n");
+    return `<section class="gallery-group" id="${category.slug}">
+      <h2>${categoryLabel(category, language)}</h2>
+      <div class="gallery-products">${tiles}</div>
+    </section>`;
+  }).join("\n");
 }
 
 const featuredCollection = {
@@ -68,9 +109,35 @@ const featuredCollection = {
   },
 };
 
-const featuredHtml = `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Recommended Architectural Door Hardware Models | Apex Hardware</title><meta name="description" content="A focused shortlist of reviewed floor springs, door closers, panic exit devices and glass door hardware models for project enquiries."><link rel="canonical" href="${SITE_URL}/products/featured/">${languageAlternates(`${SITE_URL}/products/featured/`, `${SITE_URL}/ar/products/featured/`)}<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/styles.css?v=20261213e"><script type="application/ld+json">${jsonScript(featuredCollection)}</script><script src="../../assets/app.js?v=20260731a" defer></script><script src="../../assets/catalog.js?v=20260731a" defer></script>${pageScripts("../../")}</head><body><div class="scroll-progress" aria-hidden="true"></div>
-<header class="site-header"><nav class="nav-shell"><a class="brand brand-logo" href="../../" aria-label="Apex Hardware"><img class="brand-logo-image" src="../../assets/apex-hardware-logo.png" width="560" height="430" alt="Apex Hardware"></a><div class="desktop-nav"><a href="../">Products</a><a href="./" aria-current="page">Recommended Models</a><a href="../floor-springs/">Floor Springs</a><a href="../../engineering/">Engineering</a><a href="../../quality/">Quality</a><a href="../../#contact">Contact</a></div><div class="nav-actions"><a class="button button-small" href="#contact">Get a quote</a><a class="text-link" href="../../ar/products/featured/" lang="ar" dir="rtl">العربية</a></div></nav></header>
-<main class="subpage-main catalog-main"><section class="page-hero catalog-page-hero featured-hero"><div class="container reveal visible"><p class="eyebrow">APEX HARDWARE · PROJECT SHORTLIST</p><h1>Recommended Models</h1><p>Browse by product family, then compare the available specifications before requesting a quote.</p><div class="proof-strip">${categories.map((category) => `<a href="../${category.slug}/"><strong>${categoryCounts[category.slug]}</strong> ${escapeHtml(category.en)}</a>`).join("")}</div></div></section><section class="section"><div class="container"><div class="catalog-product-grid">${featured.map(englishCard).join("\n")}</div></div></section>${inquiry("../../", "Apex Hardware recommended models inquiry")}</main><footer class="site-footer"><div class="container footer-inner"><a class="brand brand-logo" href="../../"><img class="brand-logo-image" src="../../assets/apex-hardware-logo.png" width="560" height="430" alt="Apex Hardware"></a><p>Focused architectural hardware selection for projects worldwide.</p><p>© 2026 Apex Hardware</p></div></footer></body></html>`;
+const featuredHtml = `<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recommended Architectural Door Hardware Models | Apex Hardware</title>
+<meta name="description" content="Browse floor springs, door closers, and glass door fittings by model.">
+<link rel="canonical" href="${SITE_URL}/products/featured/">
+${languageAlternates(`${SITE_URL}/products/featured/`, `${SITE_URL}/ar/products/featured/`)}
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css?v=20261213e">
+<script type="application/ld+json">${jsonScript(featuredCollection)}</script>
+<script src="../../assets/app.js?v=20261215a" defer></script>
+<script src="../../assets/catalog.js?v=20260731a" defer></script>
+${pageScripts("../../")}
+${experienceAssets("../../")}
+</head>
+<body class="experience gallery-page">
+<div class="scroll-progress" aria-hidden="true"></div>
+${header("../../", "featured")}
+<main class="catalog-main">
+  <section class="gallery-header" aria-labelledby="gallery-title"><div class="container">
+    <h1 id="gallery-title" data-t="featuredModels">Recommended models</h1>
+    <div class="gallery-intro"><p data-t="featuredLead">Browse by category or open a model for specifications.</p><a class="text-link" href="../../ar/products/featured/" lang="ar" dir="rtl">العربية</a></div>
+    <div class="gallery-families">${galleryFamilies("en", "../../")}</div>
+  </div></section>
+  <div class="container gallery-product-list">${galleryGroups("en", "../../")}</div>
+  ${inquiry("../../", "Apex Hardware recommended models inquiry")}
+</main>
+${footer("../../")}
+</body></html>`;
 await mkdir(join(root, "products", "featured"), { recursive: true });
 await writeFile(join(root, "products", "featured", "index.html"), featuredHtml);
 
@@ -98,14 +165,6 @@ function arabicCard(product, linkPrefix = "", rootPrefix = "../../") {
   return `<article class="catalog-product-card is-featured"><a class="catalog-product-media" href="${linkPrefix}${product.category}/${product.slug}.html"><img src="${rootPrefix}${product.media.main}" width="900" height="900" loading="lazy" decoding="async" alt="${escapeHtml(title)}"></a><div class="catalog-product-copy"><p class="featured-badge">ضمن الموديلات المختارة</p><p class="catalog-product-family">${escapeHtml(localizedCategoryTitle(category, "ar"))}</p><h2><a href="${linkPrefix}${product.category}/${product.slug}.html">${escapeHtml(title)}</a></h2><p class="catalog-spec-line" dir="ltr">${escapeHtml(specBits(product, "ar").join(" · ") || "تُؤكد المواصفات عند الطلب")}</p><a class="text-link" href="${linkPrefix}${product.category}/${product.slug}.html">عرض التفاصيل الموثقة <span aria-hidden="true">←</span></a></div></article>`;
 }
 
-function arabicFeaturedGroups() {
-  return categoryOrder.map((slug) => {
-    const category = categoryMap.get(slug);
-    const categoryProducts = featured.filter((product) => product.category === slug);
-    return `<section class="featured-category-group" id="${slug}"><header class="section-heading"><p class="eyebrow">${categoryProducts.length} موديلات مختارة</p><h2>${escapeHtml(localizedCategoryTitle(category, "ar"))}</h2></header><div class="catalog-product-grid">${categoryProducts.map((product) => arabicCard(product, "../", "../../../")).join("\n")}</div></section>`;
-  }).join("\n");
-}
-
 const arHome = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -119,28 +178,26 @@ const arHome = `<!doctype html>
   <link rel="stylesheet" href="../assets/styles.css?v=20261213e">
   ${pageScripts("../")}
   ${doorSwingAssets("../")}
+  ${experienceAssets("../")}
 </head>
-<body>
+<body class="experience experience-home">
 ${arabicHeader("../")}
 <main>
-  <section class="home-hero home-hero-split" aria-labelledby="ar-hero-title">
-    <div class="hero-copy reveal visible">
-      <p class="eyebrow">APEX HARDWARE · تحكم دقيق بالأبواب</p>
-      <h1 id="ar-hero-title"><span>تجهيزات أبواب.</span><span>محددة لمشروعك.</span></h1>
-      <p class="hero-intro">أرسل وزن الباب وعرضه ونوع الاستخدام لنساعدك في اختيار التجهيزات المناسبة.</p>
-      <div class="button-row"><a class="button" href="products/featured/">استعرض الموديلات المختارة ←</a><a class="button button-secondary" href="#contact">أرسل متطلبات المشروع</a></div>
-      <div class="hero-proof"><span>اختيار حسب وزن الباب</span><span>مواصفات خاصة بكل موديل</span><span>عرض سعر مباشر عبر WhatsApp</span></div>
+  <section class="factory-hero" aria-labelledby="ar-hero-title">
+    <div class="container factory-hero-copy">
+      <h1 id="ar-hero-title">تجهيزات أبواب.</h1>
+      <p>مفصلات أرضية وغوالق أبواب وتجهيزات للأبواب الزجاجية.</p>
+      <div class="button-row"><a class="button" href="products/featured/">الموديلات المختارة ←</a><a class="button button-secondary" href="#contact">اطلب عرض سعر</a></div>
     </div>
-    <figure class="hero-product"><img src="../assets/images/floor-springs/floor-spring-series-hero.webp" width="1600" height="1000" alt="مفصلة أرضية هيدروليكية من Apex Hardware"></figure>
   </section>
 
   <section class="section home-products-section" id="products" aria-labelledby="ar-products-title">
     <div class="container">
       <header class="section-heading"><p class="eyebrow">APEX HARDWARE · أنظمة المنتجات</p><h2 id="ar-products-title">فئات المنتجات</h2><p>اختر فئة المنتج أولًا، ثم طابق الوزن والعرض والمادة مع متطلبات التطبيق.</p></header>
       <div class="home-products-grid">
-        <a class="home-product-family" href="products/featured/#floor-springs"><img src="../assets/images/products/floor-springs/hydraulic-floor-spring-up-to-130-kg-1601677506942/main.avif" width="896" height="896" alt="مفصلة أرضية هيدروليكية" loading="lazy"><span>مفصلات أرضية</span><i aria-hidden="true">←</i></a>
-        <a class="home-product-family" href="products/featured/#glass-door-hardware"><img src="../assets/images/products/glass-door-hardware/glass-door-fitting-1601687778018/main.avif" width="896" height="896" alt="قطعة تثبيت لباب زجاجي" loading="lazy"><span>ملحقات الأبواب الزجاجية</span><i aria-hidden="true">←</i></a>
-        <a class="home-product-family" href="products/featured/#door-closers"><img src="../assets/images/products/door-closers/hydraulic-door-closer-up-to-45-kg-1601710607597/main.avif" width="896" height="896" alt="غالق باب هيدروليكي" loading="lazy"><span>غوالق الأبواب</span><i aria-hidden="true">←</i></a>
+        <a class="home-product-family" href="products/featured/#floor-springs"><img data-scroll-drift="8" src="../assets/images/products/floor-springs/hydraulic-floor-spring-up-to-130-kg-1601677506942/main.avif" width="896" height="896" alt="مفصلة أرضية هيدروليكية" loading="lazy"><span>مفصلات أرضية</span><i aria-hidden="true">←</i></a>
+        <a class="home-product-family" href="products/featured/#glass-door-hardware"><img data-scroll-drift="8" src="../assets/images/products/glass-door-hardware/glass-door-fitting-1601687778018/main.avif" width="896" height="896" alt="قطعة تثبيت لباب زجاجي" loading="lazy"><span>ملحقات الأبواب الزجاجية</span><i aria-hidden="true">←</i></a>
+        <a class="home-product-family" href="products/featured/#door-closers"><img data-scroll-drift="8" src="../assets/images/products/door-closers/hydraulic-door-closer-up-to-45-kg-1601710607597/main.avif" width="896" height="896" alt="غالق باب هيدروليكي" loading="lazy"><span>غوالق الأبواب</span><i aria-hidden="true">←</i></a>
       </div>
       <a class="text-link centered-link" href="products/">عرض المنتجات العربية <span aria-hidden="true">←</span></a>
     </div>
@@ -180,10 +237,27 @@ await writeFile(join(root, "ar", "products", "index.html"), arProducts);
 
 const arFeatured = `<!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الموديلات المختارة لتجهيزات الأبواب | Apex Hardware</title><meta name="description" content="الموديلات المختارة من المفصلات الأرضية وغوالق الأبواب وتجهيزات المخارج والزجاج، مختارة من بيانات الكتالوج المراجع."><link rel="canonical" href="${SITE_URL}/ar/products/featured/">${languageAlternates(`${SITE_URL}/products/featured/`, `${SITE_URL}/ar/products/featured/`)}<link rel="stylesheet" href="../../../assets/styles.css?v=20261213e">${pageScripts("../../../")}</head>
-<body>${arabicHeader("../../../", "featured")}
-<main class="subpage-main"><section class="page-hero catalog-page-hero featured-hero"><div class="container"><p class="eyebrow">APEX HARDWARE · قائمة المشاريع المختارة</p><h1>الموديلات المختارة</h1><p>تصفح الموديلات حسب الفئة، وقارن المواصفات قبل إرسال استفسارك.</p><div class="proof-strip">${categories.map((category) => `<a href="#${category.slug}"><strong>${categoryCounts[category.slug]}</strong> ${escapeHtml(localizedCategoryTitle(category, "ar"))}</a>`).join("")}</div></div></section><div class="section"><div class="container featured-category-list">${arabicFeaturedGroups()}</div></div>${arabicInquiry("../../../", "استفسار عن الموديلات المختارة من Apex Hardware")}</main>${arabicFooter("../../../")}</body>
-</html>`;
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الموديلات المختارة لتجهيزات الأبواب | Apex Hardware</title>
+<meta name="description" content="قارن موديلات تجهيزات الأبواب ومواصفاتها حسب الفئة.">
+<link rel="canonical" href="${SITE_URL}/ar/products/featured/">
+${languageAlternates(`${SITE_URL}/products/featured/`, `${SITE_URL}/ar/products/featured/`)}
+<link rel="stylesheet" href="../../../assets/styles.css?v=20261213e">
+${pageScripts("../../../")}
+${experienceAssets("../../../")}
+</head>
+<body class="experience gallery-page">${arabicHeader("../../../", "featured")}
+<main class="catalog-main">
+  <section class="gallery-header" aria-labelledby="ar-gallery-title"><div class="container">
+    <h1 id="ar-gallery-title">الموديلات المختارة</h1>
+    <p>تصفح حسب الفئة أو افتح الموديل للاطلاع على المواصفات.</p>
+    <div class="gallery-families">${galleryFamilies("ar", "../../../")}</div>
+  </div></section>
+  <div class="container gallery-product-list">${galleryGroups("ar", "../../../")}</div>
+  ${arabicInquiry("../../../", "استفسار عن الموديلات المختارة من Apex Hardware")}
+</main>
+${arabicFooter("../../../")}
+</body></html>`;
 await mkdir(join(root, "ar", "products", "featured"), { recursive: true });
 await writeFile(join(root, "ar", "products", "featured", "index.html"), arFeatured);
 

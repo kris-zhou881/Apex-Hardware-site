@@ -58,13 +58,17 @@ export function languageAlternates(englishUrl, arabicUrl = "") {
 
 export function header(rootPrefix, current = "") {
   const productsCurrent = current === "products" ? ' aria-current="page"' : "";
+  const featuredLabel = current === "featured"
+    ? '<span data-t="featuredModels">Recommended models</span>'
+    : "Recommended Models";
+  const featuredCurrent = current === "featured" ? ' aria-current="page"' : "";
   const floorCurrent = current === "floor-springs" ? ' aria-current="page"' : "";
   return `<header class="site-header">
   <nav class="nav-shell" aria-label="Primary navigation">
     <a class="brand brand-logo" href="${rootPrefix}" aria-label="Apex Hardware"><img class="brand-logo-image" src="${rootPrefix}assets/apex-hardware-logo.png" width="560" height="430" alt="Apex Hardware"></a>
     <div class="desktop-nav">
       <a href="${rootPrefix}products/"${productsCurrent} data-t="navProducts">Products</a>
-      <a href="${rootPrefix}products/featured/">Recommended Models</a>
+      <a href="${rootPrefix}products/featured/"${featuredCurrent}>${featuredLabel}</a>
       <a href="${rootPrefix}products/floor-springs/"${floorCurrent} data-t="navFloorSprings">Floor Springs</a>
       <a href="${rootPrefix}engineering/" data-t="engineering">Engineering</a>
       <a href="${rootPrefix}quality/" data-t="quality">Quality</a>
@@ -81,7 +85,7 @@ export function header(rootPrefix, current = "") {
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="${rootPrefix}products/" data-t="navProducts">Products</a>
-      <a href="${rootPrefix}products/featured/">Recommended Models</a>
+      <a href="${rootPrefix}products/featured/"${featuredCurrent}>${featuredLabel}</a>
       <a href="${rootPrefix}products/floor-springs/" data-t="navFloorSprings">Floor Springs</a>
       <a href="${rootPrefix}engineering/" data-t="engineering">Engineering</a>
       <a href="${rootPrefix}quality/" data-t="quality">Quality</a>

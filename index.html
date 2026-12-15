@@ -23,13 +23,7 @@
     <meta property="og:url" content="https://kris-zhou881.github.io/Apex-Hardware-site/">
     <meta
       property="og:image"
-      content="https://kris-zhou881.github.io/Apex-Hardware-site/assets/images/floor-springs/floor-spring-series-hero.webp"
-    >
-    <link
-      rel="preload"
-      href="assets/images/floor-springs/floor-spring-series-hero.webp"
-      as="image"
-      type="image/webp"
+      content="https://kris-zhou881.github.io/Apex-Hardware-site/assets/apex-hardware-logo.png"
     >
     <link rel="stylesheet" href="assets/styles.css?v=20261213e">
     <script type="application/ld+json">
@@ -50,7 +44,9 @@
         }
       }
     </script>
-    <script src="assets/app.js?v=20261213e" defer></script>
+    <script src="assets/app.js?v=20261215a" defer></script>
+    <link rel="stylesheet" href="assets/experience.css?v=20261215a">
+    <script src="assets/experience.js?v=20261215a" defer></script>
     <link rel="stylesheet" href="assets/door-swing.css?v=20261213c">
     <script src="assets/door-swing.js?v=20261213c" defer></script>
     <script src="assets/catalog.js?v=20260731a" defer></script>
@@ -58,7 +54,7 @@
     <script src="assets/tracking.js?v=20260801a" defer></script>
     <script src="assets/inquiry.js?v=20261213e" defer></script>
   </head>
-  <body>
+  <body class="experience experience-home">
     <div class="scroll-progress" aria-hidden="true"></div>
 
     <header class="site-header">
@@ -69,7 +65,7 @@
 
         <div class="desktop-nav">
           <a href="products/" data-t="navProducts">Products</a>
-          <a href="products/featured/">Recommended Models</a>
+          <a href="products/featured/" data-t="featuredModels">Recommended models</a>
           <a href="products/floor-springs/" data-t="navFloorSprings">Floor Springs</a>
           <a href="engineering/" data-t="engineering">Engineering</a>
           <a href="quality/" data-t="quality">Quality</a>
@@ -103,7 +99,7 @@
 
         <div class="mobile-menu" id="mobile-menu" hidden>
           <a href="products/" data-t="navProducts">Products</a>
-          <a href="products/featured/">Recommended Models</a>
+          <a href="products/featured/" data-t="featuredModels">Recommended models</a>
           <a href="products/floor-springs/" data-t="navFloorSprings">Floor Springs</a>
           <a href="engineering/" data-t="engineering">Engineering</a>
           <a href="quality/" data-t="quality">Quality</a>
@@ -116,43 +112,35 @@
     </header>
 
     <main>
-      <section class="home-hero home-hero-split" aria-labelledby="hero-title">
-        <div class="hero-copy reveal visible">
-          <p class="eyebrow" data-t="heroEyebrow">APEX HARDWARE · PRECISION DOOR CONTROL</p>
-          <h1 id="hero-title">
-            <span data-t="heroTitleOne">Door hardware.</span>
-            <span data-t="heroTitleTwo">Specified for your project.</span>
-          </h1>
-          <p class="hero-intro" data-t="heroProjectSub">Tell us your door weight, door width and application so we can help you choose the right hardware.</p>
+      <section class="factory-hero" aria-labelledby="hero-title">
+        <div class="container factory-hero-copy">
+          <h1 id="hero-title" data-t="heroTitleOne">Door hardware.</h1>
+          <p data-t="heroScope">Floor springs, door closers and glass door fittings.</p>
           <div class="button-row">
-            <a class="button" href="products/featured/"><span data-t="heroFeaturedCta">Explore Recommended Models</span><span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="#contact"><span data-t="heroInquiryCta">Send project requirements</span></a>
+            <a class="button" href="products/featured/"><span data-t="featuredModels">Recommended models</span><span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#contact"><span data-t="quote">Get a quote</span></a>
           </div>
-          <div class="hero-proof"><span data-t="heroProofWeight">Selection by door weight</span><span data-t="heroProofSpecs">Model-specific specifications</span><span data-t="heroProofWhatsapp">Direct WhatsApp quotation</span></div>
         </div>
-        <figure class="hero-product reveal visible"><img src="assets/images/floor-springs/floor-spring-series-hero.webp" width="1600" height="1000" alt="Apex Hardware hydraulic floor spring" fetchpriority="high" decoding="async"></figure>
       </section>
 
       <section class="section home-products-section" aria-labelledby="home-products-title">
         <div class="container">
           <header class="section-heading reveal">
-            <p class="eyebrow" data-catalog-text="productsEyebrow">APEX HARDWARE · PRODUCT SYSTEMS</p>
             <h2 id="home-products-title" data-catalog-text="productsTitle">Products</h2>
-            <p data-catalog-text="productsIntro">Choose a product family, then narrow the specification for your application.</p>
           </header>
           <div class="home-products-grid">
             <a class="home-product-family reveal" href="products/floor-springs/">
-              <img src="assets/images/products/floor-springs/hydraulic-floor-spring-up-to-130-kg-1601677506942/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Hydraulic floor spring">
+              <img data-scroll-drift="8" src="assets/images/products/floor-springs/hydraulic-floor-spring-up-to-130-kg-1601677506942/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Hydraulic floor spring">
               <span data-t="navFloorSprings">Floor Springs</span>
               <i aria-hidden="true">→</i>
             </a>
             <a class="home-product-family reveal" href="products/glass-door-hardware/">
-              <img src="assets/images/products/glass-door-hardware/glass-door-fitting-1601687778018/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Glass door patch fitting">
+              <img data-scroll-drift="8" src="assets/images/products/glass-door-hardware/glass-door-fitting-1601687778018/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Glass door patch fitting">
               <span data-t="homeGlassFittings">Glass Door Fittings</span>
               <i aria-hidden="true">→</i>
             </a>
             <a class="home-product-family reveal" href="products/door-closers/">
-              <img src="assets/images/products/door-closers/hydraulic-door-closer-up-to-45-kg-1601710607597/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Apex Hardware hydraulic door closer">
+              <img data-scroll-drift="8" src="assets/images/products/door-closers/hydraulic-door-closer-up-to-45-kg-1601710607597/main.avif" width="896" height="896" loading="lazy" decoding="async" alt="Apex Hardware hydraulic door closer">
               <span data-t="homeDoorClosers">Door Closers</span>
               <i aria-hidden="true">→</i>
             </a>
@@ -177,6 +165,7 @@
             </div>
             <figure class="series-media">
               <img
+                data-scroll-drift="15"
                 src="assets/images/floor-springs/floor-spring-series-hero.webp"
                 width="1600"
                 height="1000"

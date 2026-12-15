@@ -753,6 +753,9 @@
   const homepageCopy = {
     en: {
       heroTitleOne: "Door hardware.", heroTitleTwo: "Specified for your project.",
+      heroScope: "Floor springs, door closers and glass door fittings.",
+      featuredModels: "Recommended models",
+      featuredLead: "Browse by category or open a model for specifications.",
       heroProjectSub: "Tell us your door weight, door width and application so we can help you choose the right hardware.",
       heroFeaturedCta: "Explore Recommended Models", heroInquiryCta: "Send project requirements",
       heroProofWeight: "Selection by door weight", heroProofSpecs: "Model-specific specifications", heroProofWhatsapp: "Direct WhatsApp quotation",
@@ -762,7 +765,10 @@
       homeContactEmail: "Prefer email? Write to us", footerTagline: "Precision door control for architectural projects worldwide.",
     },
     zh: {
-      heroTitleOne: "门控五金。", heroTitleTwo: "为您的项目精准选型。",
+      heroTitleOne: "精密门控五金", heroTitleTwo: "为您的项目精准选型。",
+      heroScope: "地弹簧、闭门器与玻璃门配件。",
+      featuredModels: "精选型号",
+      featuredLead: "按品类浏览，点击型号查看规格。",
       heroProjectSub: "告诉我们门重、门宽和用途，我们可以帮你选择合适的五金。",
       heroFeaturedCta: "查看精选型号", heroInquiryCta: "发送项目要求",
       heroProofWeight: "按门重选型", heroProofSpecs: "型号专属参数", heroProofWhatsapp: "WhatsApp 直接询价",
@@ -783,6 +789,9 @@
     },
     ar: {
       heroTitleOne: "تجهيزات أبواب.", heroTitleTwo: "محددة لمشروعك.",
+      heroScope: "مفصلات أرضية وغوالق أبواب وتجهيزات للأبواب الزجاجية.",
+      featuredModels: "الموديلات المختارة",
+      featuredLead: "تصفح حسب الفئة أو افتح الموديل للاطلاع على المواصفات.",
       heroProjectSub: "ابدأ بوزن الباب وعرضه ونوع التطبيق. واطّلع على الموديلات المتاحة قبل إرسال استفسارك.",
       heroFeaturedCta: "استعرض الموديلات المختارة", heroInquiryCta: "أرسل متطلبات المشروع",
       heroProofWeight: "اختيار حسب وزن الباب", heroProofSpecs: "مواصفات خاصة بكل موديل", heroProofWhatsapp: "عرض سعر مباشر عبر WhatsApp",
